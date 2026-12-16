@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <title>War Engine – Prototype</title>
 <meta name="claude:search" content="War Engine game prototype: 3-minute 4v4 blocky robot battle with auto aim, auto fire, virtual joystick and a rotatable drone camera.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,6 +19,7 @@
 @font-face{font-family:WarBlock;src:url(data:font/ttf;base64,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/f1zAR1z/f0CA/39cwEdc/39cwEdc/39cwEdcwJYZmZmZmRmZmZmZGZmZmZkZmZkZmZmZmRmZmZmZGZmZmYABwAAAAACAwK+AAMABwALAA8AEwAXABsAABE1IRUFNTMVBzUzFQc1MxUHNTMVBzUzFQU1IRUCA/7Fc3Nzc3Nzc3Nz/sUCAwJYZmZkZmZkZmZkZmZkZmZkZmZkZmYAAAgAAAAAAgMCvgADAAcACwAPABMAFwAbAB8AABM1IRUHNTMVBzUzFQc1MxUHNTMVBTUzFTM1MxUFNTMVyAE713Nzc3Nzc3P+YXO5c/7F1wJYZmZkZmZkZmZkZmZkZmZkZmZmZmRmZgAADQAAAAACAwK+AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUHNTMVMzUzFQU1MxUzNTMVBTUzFSE1MxVzAR1z/f1zuXP+YXNVc/7F19dzVXP+xXO5c/5hcwEdcwJYZmZmZmRmZmZmZGZmZmZkZmZkZmZmZmRmZmZmZGZmZmYABwAAAAACAwK+AAMABwALAA8AEwAXABsAABE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1IRVzc3Nzc3Nzc3Nzc3MCAwJYZmZkZmZkZmZkZmZkZmZkZmZkZmYAEAAAAAACAwK+AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABE1MxUhNTMVBTUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxVzAR1z/f3XVdf9/XNVc1Vz/f1zVXNVc/39cwEdc/39cwEdc/39cwEdcwJYZmZmZmRmZmZmZGZmZmZmZmRmZmZmZmZkZmZmZmRmZmZmZGZmZmYAAA8AAAAAAgMCvgADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwAAETUzFSE1MxUFNTMVMzUzFQU1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUhNTMVcwEdc/3917lz/f3XuXP9/XNVc1Vz/f1zudf9/XO51/39cwEdcwJYZmZmZmRmZmZmZGZmZmZkZmZmZmZmZGZmZmZkZmZmZmRmZmZmAAAMAAAAAAIDAr4AAwAHAAsADwATABcAGwAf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ZmZmZGZmZmZkZmZkZmZkZmZkZmZmZmRmZmZmAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH1dhckJsb2NrUmVndWxhcgBXAGEAcgBCAGwAbwBjAGsAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzAAABAgEDAQQBBQEGAQcBCAEJAQoBCwEMAQ0BDgEPARABEQESARMBFAEVARYBFwEYARkBGgEbARwBHQEeAR8BIAEhASIBIwEkASUBJgEnASgBKQEqASsBLAEtAS4BLwEwATEBMgEzBXUwMDQxBXUwMDQyBXUwMDQzBXUwMDQ0BXUwMDQ1BXUwMDQ2BXUwMDQ3BXUwMDQ4BXUwMDQ5BXUwMDRBBXUwMDRCBXUwMDRDBXUwMDREBXUwMDRFBXUwMDRGBXUwMDUwBXUwMDUxBXUwMDUyBXUwMDUzBXUwMDU0BXUwMDU1BXUwMDU2BXUwMDU3BXUwMDU4BXUwMDU5BXUwMDVBBXUwMDMwBXUwMDMxBXUwMDMyBXUwMDMzBXUwMDM0BXUwMDM1BXUwMDM2BXUwMDM3BXUwMDM4BXUwMDM5BXUwMDIwBXUwMDNBBXUwMDJFBXUwMDJDBXUwMDIxBXUwMDNGBXUwMDI3BXUwMDJEBXUwMDJGBXUwMDJCBXUwMEI3BXUwMDI4BXUwMDI5BXUwMDI1) format("truetype")}
 :root{--bg:#10141a;--fg:#eef2f6;--panel:rgba(16,20,26,.72);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#10141a;--fg:#eef2f6}}
+html{touch-action:pan-x pan-y} /* no pinch or double-tap zoom */
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
 canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 #ui{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -625,7 +626,7 @@ function hurtObs(i,from,dmg=CFG.dmg){
   if(NET.host)NET.gone.push(o.id);
   S.remove(o.m);obs.splice(i,1);
   if(o.drum)for(const b of bots){if(b.dead||b.team==from.team)continue;
-    if(Math.hypot(b.g.position.x-o.x,b.g.position.z-o.z)<5){damage(b,30);if(b.hp<=0)kill(b,from)}}
+    if(Math.hypot(b.g.position.x-o.x,b.g.position.z-o.z)<5){damage(b,30,o.x,o.z);if(b.hp<=0)kill(b,from)}}
 }
 // Bud3D robot model, assembled from 4 groups (1 stud = 1 unit)
 let TPL=null;const RS=.65,LEBAR=1;
@@ -826,7 +827,7 @@ function seruduk(b){
   const p=b.g.position,dmg=b.st.dmg*2;
   for(const f of foes(b)){if(b.kena.has(f)||f.inv>0||f.air>0||dist(b,f)>3.2)continue;b.kena.add(f);
     const dx=f.g.position.x-p.x,dz=f.g.position.z-p.z,l=Math.hypot(dx,dz)||1;f.kx=dx/l*22;f.kz=dz/l*22;f.kt=.25;
-    damage(f,dmg);sfx('boom',p);if(f.hp<=0)kill(f,b)}
+    damage(f,dmg,p.x,p.z,b);sfx('boom',p);if(f.hp<=0)kill(f,b)}
   for(const d of disps)if(d.team!=b.team&&!b.kena.has(d)&&Math.hypot(d.x-p.x,d.z-p.z)<2.6){b.kena.add(d);d.hp-=dmg;d.by=b.name}
   for(const j of jeeps)if(!j.v&&Math.hypot(j.g.position.x-p.x,j.g.position.z-p.z)<j.r+1.2)fling(j,p.x,p.z);
 }
@@ -887,9 +888,75 @@ function behemothSplash(u){
   const m=new THREE.Mesh(new THREE.SphereGeometry(.8,12,9),new THREE.MeshBasicMaterial({color:0xff8a1e,transparent:true,opacity:.7,depthWrite:false}));
   m.position.set(x,2,z);S.add(m);fx.push({m,t:0});
   for(const o of bots){if(o.dead||o.air>0||o.team==u.team||o===u.hb)continue;
-    if(Math.hypot(o.g.position.x-x,o.g.position.z-z)<BHM.splashR){damage(o,BHM.splash);if(o.hp<=0)kill(o,u.from)}}
+    if(Math.hypot(o.g.position.x-x,o.g.position.z-z)<BHM.splashR){damage(o,BHM.splash,x,z,u.from);if(o.hp<=0)kill(o,u.from)}}
 }
-const BUILD={behemoth:buildBehemoth,rhino:buildRhino,grunt:buildGrunt,bruiser:buildRobot,buzzsaw:buildBuzzsaw,recluse:buildRecluse};
+// LANCELOT: Heavy Engine knight made of simple boxes. Lance Cannon fires sword needles; SHIELD blocks 95% from the front.
+function buildLancelot(team,g){
+  const rig=new THREE.Group();rig.scale.setScalar(RS);g.add(rig);
+  const G=0x4f7d35,D=0x38592a,K=0x45494e,M=0xb9c0c7,Y=0xd9a521;
+  const box=(p,w,h,d,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);p.add(m);return m};
+  const hull=new THREE.Group();rig.add(hull);
+  const torso=new THREE.Group();hull.add(torso); // must stay the first child: the other children are gear
+  box(torso,4.6,3.2,3.2,0,6.2,0,G);box(torso,3.4,1,2.6,0,4.3,0,K);box(torso,1.8,1.4,1.8,0,8.5,.2,D);
+  box(torso,1.4,.3,.2,0,8.6,1.15,Y);box(torso,.35,1.2,1.4,0,9.7,-.1,Y); // visor and knight crest
+  for(const x of[-3,3])box(torso,1.5,1.5,2.4,x,7.4,0,D);
+  mountGear(hull,{missile:[3,9,0],heal:[-3,9,0],boost:[0,6.4,-2.4],armor:[0,5.8,1.9]});
+  const tg=new THREE.Group();rig.add(tg);
+  const gun=new THREE.Group();tg.add(gun); // Lance Cannon on the right arm
+  box(gun,1.3,1.3,2.8,3.5,5.8,.4,K);box(gun,.7,.7,3.6,3.5,5.8,3.4,M);box(gun,.35,.35,1.4,3.5,5.8,5.8,M);box(gun,1.8,.35,.35,3.5,5.8,1.9,Y);
+  box(tg,.9,2.6,1.6,-3.4,5.6,.8,M); // folded shield on the left arm
+  const legs=[],knees=[];
+  for(const side of[1,-1]){
+    const hip=new THREE.Group();hip.position.set(side*1.5,4.2,0);rig.add(hip);box(hip,1.4,2.4,1.6,0,-1,0,D);
+    const knee=new THREE.Group();knee.position.set(0,-2,0);hip.add(knee);box(knee,1.6,2,1.8,0,-1.1,.1,G);box(knee,1.9,.6,2.6,0,-1.9,.5,K);
+    legs.push(hip);knees.push(knee);
+  }
+  teamPaint(rig,team);
+  // the raised shield (only visible while the skill is on); kept outside the rig so it follows the aim
+  const shield=new THREE.Group(),wall=(w,h,x,z,a)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.15),new THREE.MeshBasicMaterial({color:0x6fd0ff,transparent:true,opacity:.45,depthWrite:false}));m.position.set(x,3.6,z);m.rotation.y=a;shield.add(m)};
+  wall(2.6,4.6,0,3.3,0);wall(1.8,4.2,2,2.7,.7);wall(1.8,4.2,-2,2.7,-.7);shield.visible=false;g.add(shield);
+  return{legs,knees,tg,hull,gun,shield};
+}
+// lances stuck in a robot: each one slows it down
+const LANCE={max:6,slow:.08,heal:12};
+const slowOf=b=>(1-LANCE.slow*(b.lances||0))*(b.type=='lancelot'&&b.skT>0?SKILL.lancelot.speed:1);
+function stick(b){b.lances=Math.min(LANCE.max,(b.lances||0)+1)}
+function unstick(b){const t=performance.now();if(b.lances>0&&t-(b.unT||0)>350){b.unT=t;b.lances--}}
+// healing pulls them out (host only)
+function lanceTick(b,dt){
+  if(!NET.client&&b.lances>0){
+    const d=b.hp-(b.hpPrev??b.hp);if(d>0)b.healed=(b.healed||0)+d;
+    if(b.healed>=LANCE.heal){b.healed-=LANCE.heal;b.lances--}
+    if(b.hp>=b.st.hp){b.full=(b.full||0)+dt;if(b.full>1){b.full=0;b.lances--}}else b.full=0;
+  }
+  b.hpPrev=b.hp;
+  const n=b.lances||0;if(n===(b.lanceN||0))return;
+  if(!b.lanceG){b.lanceG=new THREE.Group();b.g.add(b.lanceG)}
+  while(b.lanceG.children.length>n)b.lanceG.remove(b.lanceG.children[b.lanceG.children.length-1]);
+  while(b.lanceG.children.length<n){const i=b.lanceG.children.length,h=new THREE.Group(),m=swordMesh(b.team=='A'?'B':'A');
+    m.position.z=1.9;h.add(m);h.position.y=3+(i%3)*.6;h.rotation.y=i*2.4;h.rotation.x=-.25;b.lanceG.add(h)}
+  if(b===player&&n>(b.lanceN||0))toast('LANCE x'+n+'! Heal to remove',true);
+  b.lanceN=n;
+}
+function swordMesh(team){
+  const g=new THREE.Group(),add=(w,h,d,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c}));m.position.z=z;g.add(m)};
+  add(.14,.14,2.2,0,0xe8eef4);add(.7,.14,.16,-.7,team=='A'?0x3f6bff:0xe0362c);add(.07,.07,.6,1.3,0xffffff);return g;
+}
+function lance(b,t){
+  const a=Math.atan2(t.g.position.x-b.g.position.x,t.g.position.z-b.g.position.z),dx=Math.sin(a),dz=Math.cos(a);
+  b.gun.position.z=-.8;
+  const m=new THREE.Group(),shell=swordMesh(b.team),trail=new THREE.Mesh(TGEO,TMAT[b.team]);
+  trail.scale.set(.4,.4,.01);trail.position.z=-1;m.add(shell,trail);m.rotation.y=a;
+  m.position.set(b.g.position.x+dx*2.4,3.7,b.g.position.z+dz*2.4);S.add(m);sfx('shot',b.g.position);
+  bullets.push({m,shell,trail,vx:dx*BSPD,vz:dz*BSPD,team:b.team,life:(b.st.range+2)/BSPD,len:0,max:TLEN,fade:0,from:b,lance:true});
+}
+// is an attack coming from (sx,sz) stopped by Lancelot's shield? (front 120 degrees of the aim)
+function shielded(b,sx,sz){
+  if(b.type!='lancelot'||!(b.skT>0)||sx===undefined)return false;
+  const a=b.remote&&b.aimA!=null?b.aimA:b.g.rotation.y+b.tg.rotation.y,dx=sx-b.g.position.x,dz=sz-b.g.position.z,l=Math.hypot(dx,dz);
+  return l>.01&&(dx*Math.sin(a)+dz*Math.cos(a))/l>.5;
+}
+const BUILD={lancelot:buildLancelot,behemoth:buildBehemoth,rhino:buildRhino,grunt:buildGrunt,bruiser:buildRobot,buzzsaw:buildBuzzsaw,recluse:buildRecluse};
 // Teaser slot in the Garage for a future robot: a floating white box with "?" on every face
 function mysteryBox(){
   const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
@@ -902,6 +969,7 @@ const ROBOT={
   recluse:{...CFG,hp:65,speed:8,range:34,rate:2.8,dmg:55},
   bruiser:{...CFG},
   rhino:{...CFG,hp:130,speed:8.5,range:11,rate:1,dmg:5}, // dmg is per pellet
+  lancelot:{...CFG,hp:110,speed:5.5,range:20,rate:.9,dmg:9},
   buzzsaw:{hp:80,speed:12,range:16,rate:.12,dmg:3,spin:.15}, // spin = seconds to spin up the minigun
 };
 let pick='grunt'; // robot chosen by the player in the main menu
@@ -929,18 +997,18 @@ function tintRobot(root,col=robotColor){
 }
 const bots=[],bullets=[];
 const score={A:0,B:0};
-let rhinoSlot={},bhmSlot={}; // tiap tim dapat 1 bot Rhino, posisinya diacak
-function mk(team,i,isPlayer){
-  const type=isPlayer?pick:i==rhinoSlot[team]?'rhino':i==bhmSlot[team]?'behemoth':i==1?'buzzsaw':i==2?'grunt':i==3?'recluse':'bruiser',st=isPlayer?upStats(type):ROBOT[type]; // one Buzzsaw, one Grunt and one Recluse bot per team; only the player gets upgrades
+let rhinoSlot={},bhmSlot={},lcSlot={}; // tiap tim dapat 1 bot Rhino, posisinya diacak
+function mk(team,i,isPlayer,h){ // h = a human online: their own robot, upgrades and color
+  const type=h?h.t:isPlayer?pick:i==rhinoSlot[team]?'rhino':i==bhmSlot[team]?'behemoth':i==lcSlot[team]?'lancelot':i==1?'buzzsaw':i==2?'grunt':i==3?'recluse':'bruiser',st=h?upStats(type,h.u):isPlayer?upStats(type):ROBOT[type]; // one Buzzsaw, one Grunt and one Recluse bot per team; only the player gets upgrades
   const g=new THREE.Group();
-  const botCol=isPlayer?null:BOT_COLORS[Math.random()*BOT_COLORS.length|0]; // every bot gets a random color (not red or green)
-  const rb=BUILD[type](botCol?'A':team,g),legs=rb.legs,tg=rb.tg;tintRobot(g,isPlayer?robotColor:botCol); // built with the green paint so it can be recolored; team is still shown by the name label and HP bar
-  const bar=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.2),new THREE.MeshBasicMaterial({color:isPlayer?0x4aa8ff:team=='A'?0x7ed06a:0xff7a6b,depthTest:false}));
-  bar.position.y=type=='behemoth'?7.7:5.45;bar.renderOrder=5;g.add(bar);
+  const botCol=h||isPlayer?null:BOT_COLORS[Math.random()*BOT_COLORS.length|0]; // every bot gets a random color (not red or green)
+  const rb=BUILD[type](botCol||h&&h.c&&h.c!='green'?'A':team,g),legs=rb.legs,tg=rb.tg;tintRobot(g,h?h.c||'green':isPlayer?robotColor:botCol); // built with the green paint so it can be recolored; team is still shown by the name label and HP bar
+  const bar=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.2),new THREE.MeshBasicMaterial({color:isPlayer||h&&h.me?0x4aa8ff:team=='A'?0x7ed06a:0xff7a6b,depthTest:false}));
+  bar.position.y=type=='behemoth'?7.7:type=='lancelot'?7:5.45;bar.renderOrder=5;g.add(bar);
   S.add(g);
-  const b={g,tg,bar,legs,knees:rb.knees,gun:rb.gun,hull:rb.hull,wheels:rb.wheels,spinner:rb.spinner,base:rb.base,crab:rb.crab,quad:rb.quad,head:rb.head,bhm:rb.bhm,sm:0,type,st,spin:0,team,isPlayer,slot:i,stun:0,air:0,hp:st.hp,cd:0,dead:0,tgt:null,home:new THREE.Vector3((i-1.5)*8*MS,0,team=='A'?32*MS:-32*MS),face:0,wob:Math.random()*6};
+  const b={g,tg,bar,legs,knees:rb.knees,gun:rb.gun,hull:rb.hull,wheels:rb.wheels,spinner:rb.spinner,base:rb.base,crab:rb.crab,quad:rb.quad,head:rb.head,bhm:rb.bhm,shield:rb.shield,sm:0,type,st,spin:0,team,isPlayer,slot:i,stun:0,air:0,hp:st.hp,cd:0,dead:0,tgt:null,home:new THREE.Vector3((i-1.5)*8*MS,0,team=='A'?32*MS:-32*MS),face:0,wob:Math.random()*6};
   b.name=isPlayer?(nick||'The Player'):namaBot();
-  {const lb=labelNama(b.name,isPlayer?'#d98a00':team=='A'?'#1f3fd0':'#c4221a');if(type=='behemoth')lb.position.y=8.3;g.add(lb)}
+  {const lb=labelNama(b.name,isPlayer?'#d98a00':team=='A'?'#1f3fd0':'#c4221a');if(type=='behemoth')lb.position.y=8.3;else if(type=='lancelot')lb.position.y=7.6;g.add(lb)}
   if(!isPlayer){ // every bot carries a full loadout and uses it: Attack, Support, Mobility and Armor
     b.taktik=Math.random()<TAKTIK; b.lo=botLoadout();for(const k in b.lo)if(!fits(type,k))delete b.lo[k];if(type=='bruiser'&&b.taktik)b.lo.defense='bumper'; // Bruiser (tank) selalu bawa Armor
     b.cdA=b.cdS=b.cdM=b.cdD=b.boostT=b.armorT=b.hT=0;
@@ -949,6 +1017,7 @@ function mk(team,i,isPlayer){
   g.position.copy(b.home);bots.push(b);setSupportGear(b);setAttackGear(b);setMobilityGear(b);
   // the player only shows equipped gear on the robot
   // bots only show the gear they carry
+  b.allGear=b.hull.children.slice(1);
   b.hull.children.slice(1).forEach(c=>{if(!(isPlayer?has(c.userData.slot):b.lo[c.userData.slot]))b.hull.remove(c)});
   return b;
 }
@@ -996,9 +1065,11 @@ function setup(){
   manual=null;fireIds.clear();fireT=0;pKills=0;$('coins').textContent='';setStreak(0);score.A=score.B=0;buildMap();stok=[];gearReset();healReset();mobilityReset();
   rhinoSlot={A:1+Math.floor(Math.random()*3),B:Math.floor(Math.random()*4)};
   for(const t of['A','B']){const o=(t=='A'?[1,2,3]:[0,1,2,3]).filter(i=>i!=rhinoSlot[t]);bhmSlot[t]=o[Math.floor(Math.random()*o.length)]}
-  if(NET.fix){rhinoSlot=NET.fix.rh;bhmSlot=NET.fix.bh}
+  lcSlot={A:-1,B:-1};
+  for(const t of['A','B']){const o=[0,1,2,3].filter(i=>i!=rhinoSlot[t]&&i!=bhmSlot[t]&&!(t=='A'&&i==0&&!demo&&!NET.on));if(Math.random()<.5)lcSlot[t]=o[Math.floor(Math.random()*o.length)]}
+  if(NET.fix){rhinoSlot=NET.fix.rh;bhmSlot=NET.fix.bh;lcSlot=NET.fix.lc||{A:-1,B:-1}}
   for(let i=0;i<4;i++){const a=mk('A',i,i==0&&!demo&&!NET.on);if(i==0)player=a;mk('B',i,false)}
-  if(NET.on){player=bots[NET.myIdx]||bots[0];player.isPlayer=true;player.remote=0}
+  if(NET.on){player=bots[NET.myIdx]||bots[0];player.isPlayer=true;player.remote=0;remake(player,myInfo());applyGear();setLo(player,myLo(player.type))}
   hudTeam();jeepReset();dispReset();gearLabels();medReset();heliReset();deathReset();botHeliReset();timeLeft=180;over=false;$('end').style.display='none';
 }
 const foes=b=>bots.filter(o=>o.team!=b.team&&!o.dead);
@@ -1036,6 +1107,7 @@ function beamTick(dt){
     if(q.t<=0){S.remove(q.m);for(const o of[q.core,q.glow,q.flash])o.material.dispose();beams.splice(i,1)}}
 }
 function shoot(b,t){
+  if(b.type=='lancelot'){lance(b,t);return}
   if(b.type=='recluse'){laser(b,t);return}
   if(b.type=='rhino'){shotgun(b,t);return}
   if(b.type=='behemoth'){behemothShoot(b,t);return}
@@ -1061,7 +1133,7 @@ function bulletStep(u,dt){
     if(Math.abs(u.m.position.x-o.x)<o.hw+.1&&Math.abs(u.m.position.z-o.z)<o.hd+.1){hurtObs(k,u.from,u.from.st.dmg);return true}}
   for(const d of disps)if(d.team!=u.team&&Math.hypot(d.x-u.m.position.x,d.z-u.m.position.z)<.9){d.hp-=u.from.st.dmg;d.by=u.from.name;return true}
   for(const b of bots){if(b.dead||b.air>0||b.team==u.team)continue;
-    if(Math.hypot(b.g.position.x-u.m.position.x,b.g.position.z-u.m.position.z)<1.4){u.hb=b;damage(b,u.from.st.dmg);if(b.isPlayer&&!(b.inv>0))sfx('hit');if(b.hp<=0)kill(b,u.from);return true}}
+    if(Math.hypot(b.g.position.x-u.m.position.x,b.g.position.z-u.m.position.z)<1.4){u.hb=b;const sx=b.g.position.x-u.vx,sz=b.g.position.z-u.vz,blok=shielded(b,sx,sz);damage(b,u.from.st.dmg,sx,sz,u.from);if(u.lance&&!blok&&!NET.client&&!(b.inv>0))stick(b);if(b.isPlayer&&!(b.inv>0))sfx('hit');if(b.hp<=0)kill(b,u.from);return true}}
   return Math.abs(u.m.position.x)>H||Math.abs(u.m.position.z)>H||u.life<=0; // border wall or out of range
 }
 function bulletTick(dt){
@@ -1108,12 +1180,12 @@ const UP={max:20,
   speed:{name:'SPEED',base:40,step:20,gain:l=>'+'+l*1.5+'%',apply:(st,l)=>st.speed*=1+l*.015},
   dmg:{name:'DAMAGE',base:60,step:30,gain:l=>'+'+l*2.5+'%',apply:(st,l)=>st.dmg*=1+l*.025}};
 const KEYS=['hp','speed','dmg'],upCost=(k,l)=>UP[k].base+l*UP[k].step;
-const upStats=type=>{const st={...ROBOT[type]},u=ups[type]||{};for(const k of KEYS)UP[k].apply(st,u[k]||0);return st};
+const upStats=(type,u=ups[type]||{})=>{const st={...ROBOT[type]};for(const k of KEYS)UP[k].apply(st,u[k]||0);return st};
 let ups={};
 try{ups=JSON.parse(localStorage.getItem('warengine_upgrades'))||{}}catch(e){}
 for(const t in ups)if(typeof ups[t]=='number')ups[t]={hp:ups[t]}; // keep HP levels from the older save
 function kill(v,by){
-  if(NET.client)return;if(v.dead)return;if(v.inv>0){v.hp=v.st.hp;return}v.dead=NET.on?7:5;v.dc=(v.dc||0)+1;v.killer=by;v.moved=false;dieFx(v);score[by.team]++;
+  if(NET.client)return;if(v.dead)return;if(v.inv>0){v.hp=v.st.hp;return}v.dead=NET.on?7:5;v.dc=(v.dc||0)+1;v.killer=by;v.net=null;v.lances=0;v.moved=false;dieFx(v);score[by.team]++;
   if(by.isPlayer){setStreak(streak+1);pKills++}if(v.isPlayer){setStreak(0)}
   if(by.isPlayer)toast(by.name+' Killed '+v.name+'!');else if(v.isPlayer)toast(by.name+' has Killed you '+v.name+'!',true);
 }
@@ -1173,8 +1245,11 @@ const DIST=14,LOOK_Y=3.5,AHEAD=6,PITCH_MIN=-.5,PITCH_MAX=1.2;
 let pitch=.3,pitchT=.3,dragY=0;
 const clampPitch=v=>Math.max(PITCH_MIN,Math.min(PITCH_MAX,v));
 const keys={};let joy={x:0,y:0};
-addEventListener('keydown',e=>{keys[e.code]=1;if(e.code=='Space'){e.preventDefault();switchTarget()}if(e.code=='KeyF')useGear();if(e.code=='KeyV')useAir();if(e.code=='KeyC')useSkill();if(e.code=='KeyG')useHeal();if(e.code=='KeyR')useBoost();if(e.code=='KeyT')useArmor();if(e.code=='KeyV')useAirSentry();});
+addEventListener('keydown',e=>{keys[e.code]=1;if(e.code=='Space'){e.preventDefault();switchTarget()}if(e.code=='KeyF')useGear();if(e.code=='KeyV')useAir();if(e.code=='KeyC')useSkill();if(e.code=='KeyG')useHeal();if(e.code=='KeyR')useBoost();if(e.code=='KeyT')useArmor();});
 addEventListener('keyup',e=>keys[e.code]=0);
+// No page zoom: iOS Safari ignores user-scalable=no, so block its pinch gesture directly
+for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.scale&&e.scale!==1)e.preventDefault()},{passive:false});
 const ui=$('ui'),joyEl=$('joy'),knob=$('knob');
 let jId=null,jo,cId=null,cx,cStart,cMoved=0;
 // Auto fire: every robot shoots by itself when an enemy is in range. Tapping also shoots straight ahead with no target. TAP_FIRE=true turns auto fire off.
@@ -1298,9 +1373,9 @@ $('achv').onclick=()=>{sfx('click');const b=$('achv');b.textContent='COMING SOON
 let garage=false,gYaw=.6,gPitch=.3,gId=null,gx=0,gy=0;const GDIST=24,GY=2.5;let gLast=0; // camera distance; gLast = time of the previous frame (for the slow auto-rotate)
 function setWorldVisible(v){for(const b of bots)b.g.visible=v;for(const o of obs)o.m.visible=v;for(const j of jeeps)j.g.visible=v;for(const k of meds)k.g.visible=v;for(const d of disps)d.g.visible=v}
 // Garage robot: shown in the center. Right arrow = next robot, left arrow = back to the previous one. Only the robot equipped with the Equip button is used in the match.
-const GROBOTS=['grunt','buzzsaw','bruiser','recluse','rhino','behemoth','unknown'],GNAME={behemoth:'BEHEMOTH',rhino:'RHINO',grunt:'GRUNT',bruiser:'BRUISER',buzzsaw:'BUZZSAW',recluse:'RECLUSE',unknown:'UNKNOWN'};let gIdx=0,gModel=null;
+const GROBOTS=['grunt','buzzsaw','bruiser','recluse','rhino','lancelot','behemoth','unknown'],GNAME={lancelot:'LANCELOT',behemoth:'BEHEMOTH',rhino:'RHINO',grunt:'GRUNT',bruiser:'BRUISER',buzzsaw:'BUZZSAW',recluse:'RECLUSE',unknown:'UNKNOWN'};let gIdx=0,gModel=null;
 // Engine types. A hidden type is kept in the file but never shown in the game.
-const ETYPE={agile:{name:'AGILE ENGINE',robots:['grunt','buzzsaw']},heavy:{name:'HEAVY ENGINE',robots:['bruiser','recluse','rhino']},massive:{name:'MASSIVE ENGINE',robots:['behemoth']},titan:{name:'TITAN ENGINE',robots:[],hidden:true}};
+const ETYPE={agile:{name:'AGILE ENGINE',robots:['grunt','buzzsaw']},heavy:{name:'HEAVY ENGINE',robots:['bruiser','recluse','rhino','lancelot']},massive:{name:'MASSIVE ENGINE',robots:['behemoth']},titan:{name:'TITAN ENGINE',robots:[],hidden:true}};
 const typeOf=t=>Object.values(ETYPE).find(e=>!e.hidden&&e.robots.includes(t));
 function showGarageRobot(){
   if(gModel){GARSC.remove(gModel);gModel=null}
@@ -1327,7 +1402,7 @@ function showGarageRobot(){
   showUpgrade();applyGear();
 }
 // Only Grunt is free; the rest must be bought first
-const ROBOT_PRICE={behemoth:1800,rhino:1200,bruiser:500,buzzsaw:750,recluse:1000},locked=t=>t=='unknown'||!!ROBOT_PRICE[t]&&!GS.own[t];
+const ROBOT_PRICE={lancelot:2000,behemoth:1800,rhino:1200,bruiser:500,buzzsaw:750,recluse:1000},locked=t=>t=='unknown'||!!ROBOT_PRICE[t]&&!GS.own[t];
 function showUpgrade(){const u=ups[GROBOTS[gIdx]]||{};
   for(const row of document.querySelectorAll('.urow')){const k=row.dataset.k,l=u[k]||0,full=l>=UP.max,b=row.querySelector('button');
     row.querySelectorAll('.useg i').forEach((e,i)=>e.className=i<l?'on':'');
@@ -1511,7 +1586,7 @@ function showColorBtns(){for(const b of document.querySelectorAll('#gcolor .gcb'
 for(const b of document.querySelectorAll('#gcolor .gcb'))b.onclick=()=>{const c=b.dataset.c;robotColor=c=='green'?null:c;try{if(robotColor)localStorage.setItem('warengine_color',robotColor);else localStorage.removeItem('warengine_color')}catch(e){}showGarageRobot();showColorBtns();sfx('click')};
 $('gcolorbtn').onclick=()=>{showColorMenu(true);showColorBtns();sfx('click')};$('gcback').onclick=()=>{showColorMenu(false);sfx('click')};
 // Robot lore shown by the Description button
-const LORE={unknown:'Unknown',behemoth:'Massive Engine\nCommissioned by the Defense and Security System for high-threat zone suppression, Behemoth turns the tide of battle through sheer size and brute force. Equipped with 4 synchronized cannons, it reduces entire enemy squads to rubble.',rhino:'Built in 2040 by the Defense and Security System, Rhino is a heavy assault breacher engineered for close-quarters devastation. Equipped with reinforced front battering rams, exposed high-torque leg gears, and rear booster thrusters, it charges straight into enemy lines to shatter formations. Weighing 56.0 tons with a top charge speed of 78 km/h, it pairs brutal impact force with a heavy shotgun turret to finish off stunned targets at point-blank range.',grunt:"Built in 2028 by the Frontier Militia, Grunt is a mass-produced light bipedal unit originally designed for perimeter patrol. Its simple reverse-joint legs and exposed drive gears are cheap to manufacture, leaving it with thin armor plating. Weighing 18.5 tons with a top speed of 62 km/h, it mounts a standard 20mm assault rifle turret—making it a reliable, easy-to-handle starter machine for rookie pilots.",recluse:"Engineered in 2038 by the Highland Defense Corp, Recluse is a four-legged artillery unit designed to scale steep and rugged terrain. Its exposed spider-like leg gears lock firmly into the ground to absorb massive recoil. Weighing 32.0 tons with a top speed of 52 km/h, it mounts a high-velocity railgun turret to snipe critical targets from across the battlefield.",bruiser:"Bruiser is a War Engine produced in 2029 by Defense and Security System. This heavy bipedal combat unit was engineered from a mining tractor chassis, and its leg gears are deliberately left exposed for quick field repairs in the heat of battle. Weighing 48.5 tons with a top speed of 38 km/h, it relies on thick armor plating and a 120mm main cannon to breach and obliterate enemy frontlines.",buzzsaw:"Manufactured in 2031 by the Jason Corporation, Buzzsaw is a fast four-wheeled reconnaissance unit built on an off-road buggy frame. Its exposed drive gears and suspension are stripped down for maximum agility across rough terrain. Weighing 14.2 tons with a top speed of 95 km/h, it uses a high-RPM minigun turret to flank enemies and shred light armor in seconds."};
+const LORE={unknown:'Unknown',lancelot:'Heavy Engine\nA knight frame armed with a Lance Cannon that fires sword-like needles. Each lance stays stuck in its target and weighs it down until healed or knocked loose. Its Shield stops 95% of frontal damage, but the back stays open and an EMP shuts it down.',behemoth:'Massive Engine\nCommissioned by the Defense and Security System for high-threat zone suppression, Behemoth turns the tide of battle through sheer size and brute force. Equipped with 4 synchronized cannons, it reduces entire enemy squads to rubble.',rhino:'Built in 2040 by the Defense and Security System, Rhino is a heavy assault breacher engineered for close-quarters devastation. Equipped with reinforced front battering rams, exposed high-torque leg gears, and rear booster thrusters, it charges straight into enemy lines to shatter formations. Weighing 56.0 tons with a top charge speed of 78 km/h, it pairs brutal impact force with a heavy shotgun turret to finish off stunned targets at point-blank range.',grunt:"Built in 2028 by the Frontier Militia, Grunt is a mass-produced light bipedal unit originally designed for perimeter patrol. Its simple reverse-joint legs and exposed drive gears are cheap to manufacture, leaving it with thin armor plating. Weighing 18.5 tons with a top speed of 62 km/h, it mounts a standard 20mm assault rifle turret—making it a reliable, easy-to-handle starter machine for rookie pilots.",recluse:"Engineered in 2038 by the Highland Defense Corp, Recluse is a four-legged artillery unit designed to scale steep and rugged terrain. Its exposed spider-like leg gears lock firmly into the ground to absorb massive recoil. Weighing 32.0 tons with a top speed of 52 km/h, it mounts a high-velocity railgun turret to snipe critical targets from across the battlefield.",bruiser:"Bruiser is a War Engine produced in 2029 by Defense and Security System. This heavy bipedal combat unit was engineered from a mining tractor chassis, and its leg gears are deliberately left exposed for quick field repairs in the heat of battle. Weighing 48.5 tons with a top speed of 38 km/h, it relies on thick armor plating and a 120mm main cannon to breach and obliterate enemy frontlines.",buzzsaw:"Manufactured in 2031 by the Jason Corporation, Buzzsaw is a fast four-wheeled reconnaissance unit built on an off-road buggy frame. Its exposed drive gears and suspension are stripped down for maximum agility across rough terrain. Weighing 14.2 tons with a top speed of 95 km/h, it uses a high-RPM minigun turret to flank enemies and shred light armor in seconds."};
 function showLore(){const t=GROBOTS[gIdx];$('loretext').style.whiteSpace='pre-line';$('lorename').textContent=GNAME[t];$('loretext').textContent=LORE[t]}
 $('gdesc').onclick=()=>{showLore();$('glore').classList.toggle('open');sfx('click')};
 $('loreclose').onclick=()=>{$('glore').classList.remove('open');sfx('click')};
@@ -1574,8 +1649,8 @@ function startMatch(){
 function stagger(){
   const id=matchId,order=shuffle(bots.filter(b=>!b.isPlayer));
   order.forEach((b,i)=>{const d=1.2+i*1.7+Math.random()*.6;
-    b.dead=3.5+d;b.moved=false;b.g.visible=false;b.bar.visible=false; // waits hidden, then drops in like a respawn
-    setTimeout(()=>{if(id==matchId&&!inMenu&&!over&&bots.includes(b))toast(b.name+' JOINED THE GAME!',b.team=='B')},d*1000)})}
+    b.dead=3.5+d;b.joinAt=performance.now()+d*1000;b.moved=false;b.g.visible=false;b.bar.visible=false; // waits hidden, then drops in like a respawn
+    setTimeout(()=>{if(id==matchId&&!inMenu&&!over&&bots.includes(b)&&!b.hum)toast(b.name+' JOINED THE GAME!',b.team=='B')},d*1000)})}
 // Team switch while the match keeps running ("fake online"): a bot of the other team leaves, you take its slot
 // (dropping in by helicopter), and your old team gets a new bot so both sides stay 4 vs 4
 function hudTeam(){const r=!!player&&player.team=='B';$('a').style.color=r?'#ff4b40':'#5b86ff';$('b').style.color=r?'#5b86ff':'#ff4b40'}
@@ -1643,9 +1718,9 @@ if(!GS.r){ // older save with shared gear: it all moves to Bruiser
 const gearOf=t=>GS.r[t]||(GS.r[t]={own:{},eq:{}});
 try{const r=localStorage.getItem('warengine_robot');if(GROBOTS.includes(r)&&!locked(r))pick=r}catch(e){} // last equipped robot
 const NOGEAR={grunt:['attack','air']},fits=(t,slot)=>!(NOGEAR[t]||[]).includes(slot); // gear a robot cannot use
-const has=slot=>!demo&&!NET.on&&fits(pick,slot)&&!!gearOf(pick).eq[slot],DEF={...load};
+const has=slot=>!demo&&fits(NET.on&&player?player.type:pick,slot)&&!!gearOf(pick).eq[slot],DEF={...load};
 // Skill khas tiap robot (Grunt tidak punya). Detik.
-const SKILL={behemoth:{name:'SENTRY',dur:9,cd:22,range:30},rhino:{name:'CHARGE',dur:.9,cd:12,speed:3.2},bruiser:{name:'SHIELD',dur:12,cd:25},buzzsaw:{name:'DRIVE',dur:5,cd:18,speed:1.5,rate:.7},recluse:{name:'SIEGE',dur:8,cd:22,hp:.25,range:2}};
+const SKILL={lancelot:{name:'SHIELD',dur:8,cd:20,speed:.7},behemoth:{name:'SENTRY',dur:9,cd:22,range:30},rhino:{name:'CHARGE',dur:.9,cd:12,speed:3.2},bruiser:{name:'SHIELD',dur:12,cd:25},buzzsaw:{name:'DRIVE',dur:5,cd:18,speed:1.5,rate:.7},recluse:{name:'SIEGE',dur:8,cd:22,hp:.25,range:2}};
 function applyGear(){
   document.getElementById('skill').style.display=SKILL[pick]?'':'none';
   for(const k in load)load[k]=gearOf(pick).eq[k]||DEF[k];
@@ -1665,7 +1740,7 @@ function empBlast(from){
   const m=new THREE.Mesh(new THREE.RingGeometry(.8,1,40),new THREE.MeshBasicMaterial({color:0x5ad8ff,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false}));
   m.rotation.x=-Math.PI/2;m.position.set(p.x,.4,p.z);S.add(m);rings.push({m,t:0});
   for(const b of bots){if(b.dead||b.inv>0||b.team==from.team||dist(from,b)>EMP.r)continue;
-    damage(b,EMP.dmg);b.stun=EMP.stun;if(b.isPlayer)toast('EMP! Weapons offline',true);if(b.hp<=0)kill(b,from)}
+    damage(b,EMP.dmg,p.x,p.z);b.stun=EMP.stun;if(b.isPlayer)toast('EMP! Weapons offline',true);if(b.hp<=0)kill(b,from)}
   for(const d of disps)if(d.team!=from.team&&Math.hypot(d.x-p.x,d.z-p.z)<=EMP.r){d.hp-=30;d.by=from.name}
 }
 // Dispenser: placed on the ground, heals every teammate nearby. Enemies can destroy it. (Bud3D Dispenser On model)
@@ -1685,7 +1760,7 @@ function placeSentry(owner){
   const r=new THREE.Mesh(new THREE.RingGeometry(SENTRY.r-.15,SENTRY.r,64),new THREE.MeshBasicMaterial({color:owner.team=='A'?0x5b86ff:0xff4b40,transparent:true,opacity:.25,side:THREE.DoubleSide,depthWrite:false}));
   r.rotation.x=-Math.PI/2;r.position.y=.09;g.add(r);S.add(g);sfx('place',p);
   // shooter info: lets the normal bullet and kill code credit hits to the owner
-  const from={team:owner.team,isPlayer:owner.isPlayer,name:owner.name,st:{dmg:SENTRY.dmg}};
+  const from={type:owner.type,team:owner.team,isPlayer:owner.isPlayer,name:owner.name,st:{dmg:SENTRY.dmg}};
   disps.push({sentry:true,g,head:m.userData.head,x,z,team:owner.team,owner,from,hp:SENTRY.hp,t:SENTRY.life,cd:.5});
 }
 // Explosion + message when a Sentry or Dispenser is destroyed
@@ -1716,6 +1791,88 @@ function startJump(b,mx,mz){
   if(Math.hypot(mx,mz)<.1){mx=Math.sin(b.g.rotation.y);mz=Math.cos(b.g.rotation.y)}
   const l=Math.hypot(mx,mz);b.jx=mx/l;b.jz=mz/l;b.air=JUMP.dur;sfx('jump',b.g.position);
 }
+// ---- ONLINE GEAR: host is the referee, every device replays the same effects ----
+const GEAR_IDS={attack:['missile','emp','sentry'],support:['heal','dispenser'],mobility:['boost','jump'],defense:['bumper'],air:['heli','airheal','airemp','airsentry']};
+// a human's own robot: type, upgrade levels, paint color
+const myInfo=()=>({t:pick,u:{...ups[pick]},c:robotColor||'green'});
+function cleanInfo(v){
+  const t=v&&BUILD[v.t]&&ROBOT[v.t]?v.t:'grunt',u={};for(const k of KEYS)u[k]=Math.max(0,Math.min(UP.max,(v&&v.u&&v.u[k])|0));
+  return{t,u,c:v&&(v.c=='green'||v.c=='red'||BOT_COLORS.includes(v.c))?v.c:'green'};
+}
+// swap the robot in a slot (info = a human's robot, null = the slot's normal bot). Same object, so references stay valid.
+function remake(b,info){
+  const keep={},old=b.g,at=old.position;
+  for(const k of['name','remote','hum','net','dc','jcSeen','dcSeen','dead','inv','killer','moved','carrier','path','isPlayer'])if(k in b)keep[k]=b[k];
+  for(let i=disps.length-1;i>=0;i--)if(disps[i].owner===b){S.remove(disps[i].g);disps.splice(i,1)}
+  const n=mk(b.team,b.slot,false,info&&{...info,me:b===player});bots.pop();n.g.position.copy(at);n.g.rotation.y=old.rotation.y;S.remove(old);
+  for(const k in b)delete b[k];Object.assign(b,n,keep);
+  b.isPlayer=!!keep.isPlayer;b.hk=info?JSON.stringify(info):'';b.info=info;
+  if(info)b.taktik=false;else b.info=null;
+  if(b.dead>0&&!b.moved){b.g.visible=false;b.bar.visible=false}
+  NET.rename(b,keep.name,!!info);
+}
+function cleanLo(lo,type){const o={};for(const k in GEAR_IDS)if(lo&&GEAR_IDS[k].includes(lo[k])&&fits(type,k))o[k]=lo[k];return o}
+const myLo=type=>cleanLo(gearOf(pick).eq,type);
+// give one robot slot a new loadout: gear models, cooldowns and Air Gear helicopter
+function setLo(b,lo){
+  b.lo=cleanLo(lo,b.type);b.cdA=b.cdS=b.cdM=b.cdD=b.cdH=b.boostT=b.armorT=b.hT=0;b.sh.visible=false;
+  for(const c of b.allGear){b.hull.remove(c);if(b.lo[c.userData.slot])b.hull.add(c)}
+  setSupportGear(b);setAttackGear(b);setMobilityGear(b);
+  for(let i=bh.length-1;i>=0;i--)if(bh[i].b===b){S.remove(bh[i].h);if(bh[i].l)S.remove(bh[i].l);bh.splice(i,1)}
+  if(!b.isPlayer)botHeli(b);
+}
+// tell the other devices that robot b used a gear
+function gearNet(b,k,extra){
+  if(!NET.on)return;const p=b.g.position;
+  NET.emit({i:bots.indexOf(b),k,x:+p.x.toFixed(1),z:+p.z.toFixed(1),...extra});
+}
+// which cooldown a gear uses on the host, and for how long
+const GEAR_USE={missile:['attack','cdA',()=>GCD],emp:['attack','cdA',()=>EMP.cd],sentry:['attack','cdA',()=>SENTRY.cd],
+  heal:['support','cdS',()=>HC],dispenser:['support','cdS',()=>DISP.cd],boost:['mobility','cdM',()=>BOOST.cd],jump:['mobility','cdM',()=>JUMP.cd],
+  bumper:['defense','cdD',()=>ARMOR.cd],airheal:['air','cdH',()=>AIR.healCd],airemp:['air','cdH',()=>AIR.empCd],airsentry:['air','cdH',()=>SENTRY.cd]};
+// play a gear used by another robot (deployables arrive through the snapshot on clients)
+function playGear(b,e){
+  const k=e.k,p=b.g.position;
+  if(k=='skill'){b.skCd=0;skillOn(b);if(b.type=='rhino'){b.cx=+e.cx||0;b.cz=+e.cz||0}}
+  else if(k=='skillOff'){if(b.skT>0)skillOff(b)}
+  else if(k=='missile'){const t=bots[e.t]||null;for(let i=0;i<4;i++)ms.push({m:spr(1.8,1),wait:i*.14,ang:(i-1.5)*.2,t,life:2.5,acc:0,from:b,go:false});sfx('missile',p)}
+  else if(k=='emp'||k=='airemp')empBlast(b);
+  else if(k=='heal')b.hT=HD;
+  else if(k=='boost'){b.boostT=BOOST.dur;sfx('boost',p)}
+  else if(k=='jump')startJump(b,+e.jx||0,+e.jz||0);
+  else if(k=='bumper'){b.armorT=ARMOR.dur;sfx('armor',p)}
+  else if(k=='airheal'){const o=bh.find(o=>o.b===b);if(o)o.on=AIR.healDur}
+  else if(!NET.client){if(k=='dispenser')placeDisp(b);else placeSentry(b)} // sentry / airsentry / dispenser
+}
+// host: a human client asks to use a gear
+NET.act=function(b,e){
+  if(e.k=='skillOff'){if(b.skT>0){skillOff(b);gearNet(b,'skillOff')}return}
+  if(e.k=='skill'){
+    if(b.dead>0||b.stun>0||over||b.skCd>1)return; // 1s slack for lag
+    b.skCd=0;playGear(b,e);if(b.skT>0)gearNet(b,'skill',{cx:b.cx||0,cz:b.cz||0});return}
+  const u=GEAR_USE[e.k];if(!u||b.dead>0||b.stun>0||over||sentryLock(b))return;
+  const[slot,cd,dur]=u;if(b.lo[slot]!=e.k||b[cd]>1)return; // 1s slack for lag
+  const p=b.g.position;if(Math.hypot(e.x-p.x,e.z-p.z)<8){p.x=+e.x;p.z=+e.z}
+  b[cd]=dur();playGear(b,e);gearNet(b,e.k,{t:e.t??-1,jx:e.jx||0,jz:e.jz||0});
+};
+// client: effect sent by the host
+NET.onFx=function(e){
+  const b=bots[e.i];if(!b)return;
+  if(e.k=='dead'){const n=disps.findIndex(d=>d.owner===b&&!!d.sentry==!!e.s);if(n>=0){disps[n].by=e.by;destroyDisp(disps[n]);disps.splice(n,1)}return}
+  if(b!==player)playGear(b,e);
+};
+// host -> snapshot: where every Sentry / Dispenser stands
+NET.dispPack=()=>disps.map(d=>[bots.indexOf(d.owner),d.sentry?1:0,d.x.toFixed(1),d.z.toFixed(1)].join(',')).join(';');
+// client: make the local deployables match the host
+NET.dispSync=function(str){
+  const list=str?str.split(';').map(r=>r.split(',').map(Number)):[],seen=new Set(),now=performance.now();
+  for(const[i,s,x,z]of list){const b=bots[i];if(!b)continue;
+    let d=disps.find(d=>d.owner===b&&!!d.sentry==!!s);
+    if(!d){(s?placeSentry:placeDisp)(b);d=disps[disps.length-1]}
+    d.x=x;d.z=z;d.g.position.set(x,0,z);d.seen=true;seen.add(d)}
+  for(let n=disps.length-1;n>=0;n--){const d=disps[n];d.born=d.born||now;
+    if(!seen.has(d)&&(d.seen||now-d.born>2000)){S.remove(d.g);disps.splice(n,1)}} // just placed: wait for the host
+};
 // bots carry one gear each: #1 Jump, #2 Dispenser, #3 EMP
 // Bots use the same gear as the player. Each one has an Attack (Missile/EMP), Support (Heal/Dispenser), Mobility (Boost/Jump) and Armor.
 const BOT_CD={missile:14,heal:30,boost:16,armor:24};
@@ -1728,12 +1885,14 @@ function botGear(b,n,mx,mz,dt){
   if(b.boostT>0&&(b.fxB=(b.fxB||0)+dt)>.1){b.fxB=0;const hy=b.hy??b.g.rotation.y;puff(p.x-Math.sin(hy)*2,2.5,p.z-Math.cos(hy)*2,.8,0xffb02e)}
   if(b.hT>0){for(const o of bots)if(o.team==b.team&&!o.dead&&dist(b,o)<=HR)o.hp=Math.min(o.st.hp,o.hp+15*dt);
     if((b.fxH=(b.fxH||0)+dt)>.2){b.fxH=0;puff(p.x+(Math.random()-.5)*2,3.3,p.z+(Math.random()-.5)*2,.9,0x6fd36a)}}
+  b.cdH=Math.max(0,(b.cdH||0)-dt);
+  if(NET.client||b.remote||b.hum)return; // humans and client copies never decide on their own
   if(b.stun>0||b.inv>0||sentryLock(b))return;
   // Attack
   if(L.attack&&b.cdA<=0){
-    if(L.attack=='emp'){if(foes(b).some(o=>!(o.inv>0)&&dist(b,o)<6)){empBlast(b);b.cdA=EMP.botCd}}
+    if(L.attack=='emp'){if(foes(b).some(o=>!(o.inv>0)&&dist(b,o)<6)){empBlast(b);b.cdA=EMP.botCd;gearNet(b,'emp')}}
     else if(L.attack=='sentry'){if(n&&dist(b,n)<=SENTRY.r&&!(n.inv>0)&&!disps.some(d=>d.sentry&&d.owner===b)){placeSentry(b);b.cdA=SENTRY.botCd}}
-    else if(n&&dist(b,n)<=CFG.range&&!(n.inv>0)){for(let i=0;i<4;i++)ms.push({m:spr(1.8,1),wait:i*.14,ang:(i-1.5)*.2,t:n,life:2.5,acc:0,from:b,go:false});sfx('missile',p);b.cdA=BOT_CD.missile}
+    else if(n&&dist(b,n)<=CFG.range&&!(n.inv>0)){for(let i=0;i<4;i++)ms.push({m:spr(1.8,1),wait:i*.14,ang:(i-1.5)*.2,t:n,life:2.5,acc:0,from:b,go:false});sfx('missile',p);b.cdA=BOT_CD.missile;gearNet(b,'missile',{t:bots.indexOf(n)})}
   }
   if(b.taktik&&b.type=='recluse'&&L.support=='dispenser'){const i=disps.findIndex(d=>!d.sentry&&d.owner===b);
     if(i>=0&&Math.hypot(disps[i].x-p.x,disps[i].z-p.z)<2.5){b.campT=b.aim?0:(b.campT||0)+dt;
@@ -1743,21 +1902,21 @@ function botGear(b,n,mx,mz,dt){
     if(L.support=='dispenser'&&b.type=='recluse'&&b.taktik){ // pasang pos sniper: musuh masih jauh dan kelihatan
       if(!disps.some(d=>!d.sentry&&d.owner===b)&&n&&dist(b,n)>12&&dist(b,n)<=b.st.range&&sentryClear(p.x,p.z,n.g.position.x,n.g.position.z)){placeDisp(b);b.cdS=DISP.botCd;b.campT=0}}
     else if(L.support=='dispenser'){if(!disps.some(d=>!d.sentry&&d.owner===b)&&bots.some(o=>o.team==b.team&&!o.dead&&o.hp<o.st.hp*.6&&dist(b,o)<10)){placeDisp(b);b.cdS=DISP.botCd}}
-    else if(b.hT<=0&&bots.some(o=>o.team==b.team&&!o.dead&&o.hp<o.st.hp*.65&&dist(b,o)<=HR)){b.hT=HD;b.cdS=BOT_CD.heal}
+    else if(b.hT<=0&&bots.some(o=>o.team==b.team&&!o.dead&&o.hp<o.st.hp*.65&&dist(b,o)<=HR)){b.hT=HD;b.cdS=BOT_CD.heal;gearNet(b,'heal')}
   }
   // Mobility: run away or close the distance
   if(L.mobility&&b.cdM<=0&&!(b.air>0)&&Math.hypot(mx,mz)>.1&&(b.flee||n&&dist(b,n)>b.st.range+6)){
-    if(L.mobility=='jump'){startJump(b,mx,mz);b.cdM=JUMP.botCd}
-    else{b.boostT=BOOST.dur;b.cdM=BOT_CD.boost;sfx('boost',p)}
+    if(L.mobility=='jump'){startJump(b,mx,mz);b.cdM=JUMP.botCd;gearNet(b,'jump',{jx:b.jx,jz:b.jz})}
+    else{b.boostT=BOOST.dur;b.cdM=BOT_CD.boost;sfx('boost',p);gearNet(b,'boost')}
   }
   // Armor: when a fight starts or HP is low
-  if(L.defense&&b.cdD<=0&&n&&(b.type=='bruiser'&&b.taktik?!(b.skT>0)&&dist(b,n)<=b.st.range+6:dist(b,n)<=b.st.range+3&&b.hp<b.st.hp*.9||b.hp<b.st.hp*.5)){b.armorT=ARMOR.dur;b.cdD=BOT_CD.armor;sfx('armor',p)}
+  if(L.defense&&b.cdD<=0&&n&&(b.type=='bruiser'&&b.taktik?!(b.skT>0)&&dist(b,n)<=b.st.range+6:dist(b,n)<=b.st.range+3&&b.hp<b.st.hp*.9||b.hp<b.st.hp*.5)){b.armorT=ARMOR.dur;b.cdD=BOT_CD.armor;sfx('armor',p);gearNet(b,'bumper')}
 }
 function newGearTick(dt){
   for(const b of bots){const u=b.hull&&b.hull.userData;if(u&&u.disp&&u.disp.visible!==!disps.some(d=>d.owner===b&&!d.sentry)&&(b.isPlayer?load.support=='dispenser':b.lo.support=='dispenser'))u.disp.visible=!disps.some(d=>d.owner===b&&!d.sentry);
     if(u&&u.sent&&(b.isPlayer?load.attack:b.lo.attack)=='sentry')u.sent.visible=!disps.some(d=>d.owner===b&&d.sentry)}
   for(let i=disps.length-1;i>=0;i--){const d=disps[i]; // permanent until destroyed
-    if(d.hp<=0){destroyDisp(d);disps.splice(i,1);continue}
+    if(d.hp<=0){if(NET.client)d.hp=1;else{gearNet(d.owner,'dead',{s:d.sentry?1:0,by:d.by||'Enemy'});destroyDisp(d);disps.splice(i,1);continue}}
     if(d.sentry){sentryFire(d,dt);continue}
     for(const b of bots)if(b.team==d.team&&!b.dead&&Math.hypot(b.g.position.x-d.x,b.g.position.z-d.z)<=DISP.r)b.hp=Math.min(b.st.hp,b.hp+DISP.heal*dt);
     d.acc+=dt;if(d.acc>.25){d.acc=0;puff(d.x,1.8,d.z,.7,0x6fd36a)}}
@@ -1772,19 +1931,19 @@ function spr(sz,op){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:FT,tr
 function gearReset(){[...ms,...pt,...fx].forEach(o=>S.remove(o.m));ms.length=pt.length=fx.length=0;gcd=0}
 function useGear(){
   if(!has('attack')||sentryLock(player))return;if(over||player.dead||player.stun>0||gcd>0)return;
-  if(load.attack=='sentry'){gcd=SENTRY.cd;placeSentry(player);return}
-  if(load.attack=='emp'){gcd=EMP.cd;empBlast(player);return}
+  if(load.attack=='sentry'){gcd=SENTRY.cd;placeSentry(player);gearNet(player,'sentry');return}
+  if(load.attack=='emp'){gcd=EMP.cd;empBlast(player);gearNet(player,'emp');return}
   let t=manual&&!manual.dead&&dist(player,manual)<=CFG.range?manual:null;
   if(!t){let bd=1e9;for(const f of foes(player)){const d=dist(player,f);if(d<bd&&d<=CFG.range){bd=d;t=f}}}
   for(let i=0;i<4;i++)ms.push({m:spr(1.8,1),wait:i*.14,ang:(i-1.5)*.2,t,life:2.5,acc:0,from:player,go:false});
-  gcd=GCD;sfx('missile');
+  gcd=GCD;sfx('missile');gearNet(player,'missile',{t:bots.indexOf(t)});
 }
 function boom(x,z,from,r,dmg){
   sfx('boom',{x,z});
   const m=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshBasicMaterial({color:0xff8a1e,transparent:true,opacity:.7,depthWrite:false}));
   m.position.set(x,1,z);S.add(m);fx.push({m,t:0});
   for(const j of jeeps)if(Math.hypot(j.g.position.x-x,j.g.position.z-z)<r)fling(j,x,z);
-  for(const b of bots){if(b.dead||b.team==from.team)continue;if(Math.hypot(b.g.position.x-x,b.g.position.z-z)<r){damage(b,dmg);if(b.hp<=0)kill(b,from)}}
+  for(const b of bots){if(b.dead||b.team==from.team)continue;if(Math.hypot(b.g.position.x-x,b.g.position.z-z)<r){damage(b,dmg,x,z,from);if(b.hp<=0)kill(b,from)}}
   for(const d of disps)if(d.team!=from.team&&Math.hypot(d.x-x,d.z-z)<r){d.hp-=dmg;d.by=from.name}
   for(let k=obs.length-1;k>=0;k--){const o=obs[k];if(!o)continue;if(Math.hypot(o.x-x,o.z-z)<r)for(let n=0;n<4&&obs[k]===o;n++)hurtObs(k,from)}
 }
@@ -1820,7 +1979,7 @@ const ST=(()=>{const c=document.createElement('canvas');c.width=c.height=64;cons
 const hring=new THREE.Mesh(new THREE.RingGeometry(HR-.25,HR,48),new THREE.MeshBasicMaterial({color:0x6fe08a,transparent:true,opacity:.5,side:THREE.DoubleSide}));
 hring.rotation.x=-Math.PI/2;hring.visible=false;S.add(hring);
 function healReset(){sm.forEach(f=>S.remove(f.m));sm.length=0;hT=hcd=0;hring.visible=false}
-function useHeal(){if(!has('support')||sentryLock(player))return;if(over||player.dead||player.stun>0||hcd>0||hT>0)return;if(load.support=='dispenser'){hcd=DISP.cd;placeDisp(player);return}hT=HD;hcd=HC}
+function useHeal(){if(!has('support')||sentryLock(player))return;if(over||player.dead||player.stun>0||hcd>0||hT>0)return;if(load.support=='dispenser'){hcd=DISP.cd;placeDisp(player);gearNet(player,'dispenser');return}hT=HD;hcd=HC;gearNet(player,'heal')}
 function healTick(dt){
   if(hcd>0)hcd=Math.max(0,hcd-dt);
   const b2=$('heal'),t2=hT>0?'ON':hcd>0?String(Math.ceil(hcd)):disps.some(d=>d.owner===player&&!d.sentry)?'ON':load.support.toUpperCase();if(b2.disabled!==(hcd>0))b2.disabled=hcd>0;const lb2=b2.lastElementChild;if(lb2.textContent!==t2)lb2.textContent=t2;
@@ -1846,11 +2005,13 @@ const shell=new THREE.Mesh(new THREE.BoxGeometry(4,5,4),new THREE.MeshBasicMater
 shell.visible=false;S.add(shell);
 function mobilityReset(){boostT=boostCd=boostAcc=armorT=armorCd=0;shell.visible=false}
 function useBoost(){if(!has('mobility')||sentryLock(player))return;if(over||player.dead||player.stun>0||boostCd>0)return;
-  if(load.mobility=='jump'){boostCd=JUMP.cd;const d=player.dir||[0,0];startJump(player,d[0],d[1]);return}
-  boostT=BOOST.dur;boostCd=BOOST.cd;sfx('boost')}
-function useArmor(){if(!has('defense')||sentryLock(player))return;if(over||player.dead||player.stun>0||armorCd>0)return;armorT=ARMOR.dur;armorCd=ARMOR.cd;sfx('armor')}
+  if(load.mobility=='jump'){boostCd=JUMP.cd;const d=player.dir||[0,0];startJump(player,d[0],d[1]);gearNet(player,'jump',{jx:player.jx,jz:player.jz});return}
+  boostT=BOOST.dur;boostCd=BOOST.cd;sfx('boost');gearNet(player,'boost')}
+function useArmor(){if(!has('defense')||sentryLock(player))return;if(over||player.dead||player.stun>0||armorCd>0)return;armorT=ARMOR.dur;armorCd=ARMOR.cd;sfx('armor');gearNet(player,'bumper')}
 // every damage source goes through here so Armor applies to all of them
-function damage(b,n){if(NET.client)return;b.hp-=((b.isPlayer?armorT>0:b.armorT>0)||b.type=='bruiser'&&b.skT>0)?n*ARMOR.taken:n}
+function damage(b,n,sx,sz,by){if(NET.client)return;if(by&&by.type!='lancelot')unstick(b);if(shielded(b,sx,sz))n*=.05;b.hp-=((b.isPlayer?armorT>0:b.armorT>0)||b.type=='bruiser'&&b.skT>0)?n*ARMOR.taken:n}
+// helicopter guns: small damage that cannot kill
+function chip(t,n,sx,sz,by){const hp=t.hp;damage(t,n,sx,sz,by);if(t.hp<1&&!NET.client)t.hp=Math.min(hp,1)}
 function gearButton(id,active,cd){const bt=$(id),label=bt.lastElementChild,text=active?'ON':cd>0?String(Math.ceil(cd)):(id=='boost'?load.mobility:id=='armor'?'bumper':id).toUpperCase();
   if(bt.disabled!==(cd>0))bt.disabled=cd>0;if(label.textContent!==text)label.textContent=text}
 function skillOn(b){const k=SKILL[b.type];if(!k||b.dead||b.stun>0||b.skCd>0||b.skT>0||b.sm>0||b.air>0)return;
@@ -1863,26 +2024,31 @@ function skillOn(b){const k=SKILL[b.type];if(!k||b.dead||b.stun>0||b.skCd>0||b.s
     if(b.isPlayer){if(b.dir&&Math.hypot(...b.dir)>.1)a=Math.atan2(...b.dir)}
     else{const f=foes(b).sort((x,y)=>dist(b,x)-dist(b,y))[0];if(f)a=Math.atan2(f.g.position.x-b.g.position.x,f.g.position.z-b.g.position.z)}
     b.cx=Math.sin(a);b.cz=Math.cos(a);b.kena=new Set();b.wait=0}
-  if(b.isPlayer)toast(k.name+'!')}
+  if(b.isPlayer)toast(k.name+'!');
+  if(b===player||!NET.client&&!b.remote&&!b.hum)gearNet(b,'skill',{cx:b.cx||0,cz:b.cz||0})}
+function cancelSkill(b){skillOff(b);gearNet(b,'skillOff')}
 function skillOff(b){if(b.type=='behemoth'&&b.st0)b.skCd=SKILL.behemoth.cd; // cooldown starts full when Sentry Mode ends
   b.skT=0;if(b.st0){b.st=b.st0;b.st0=null;b.hp=Math.min(b.hp,b.st.hp)}if(b.sk)b.sk.visible=false}
-function useSkill(){if(over)return;if((player.type=='recluse'||player.type=='behemoth')&&player.skT>0){skillOff(player);return}skillOn(player)} // Siege bisa dibatalkan
+function useSkill(){if(over)return;if((player.type=='recluse'||player.type=='behemoth'||player.type=='lancelot')&&player.skT>0){cancelSkill(player);return}skillOn(player)} // Siege bisa dibatalkan
 function skillTick(dt){
   for(const b of bots){const k=SKILL[b.type];if(!k)continue;
     b.skCd=Math.max(0,(b.skCd||0)-dt);
     if(b.head){const bow=b.skT>0?Math.PI/4:0;b.head.rotation.x+=(bow-b.head.rotation.x)*Math.min(1,dt*14)} // Rhino lowers its head while charging, horn pointing forward
     if(b.skT>0){b.skT-=dt;if(b.skT<=0||b.dead)skillOff(b)}
+    if(b.shield){if(b.skT>0&&b.stun>0){skillOff(b);if(b===player)toast('SHIELD BROKEN!',true)} // EMP cancels it
+      b.shield.visible=b.skT>0&&!b.dead;b.shield.rotation.y=b.tg.rotation.y}
     if(b.bhm)behemothTick(b,dt);
     if(b.type=='bruiser'&&b.skT>0){if(!b.sk){b.sk=new THREE.Mesh(new THREE.SphereGeometry(3.4,20,14),new THREE.MeshBasicMaterial({color:0x5ff0e0,transparent:true,opacity:.22,depthWrite:false}));b.sk.position.y=2.6;b.g.add(b.sk)}b.sk.visible=true}
-    if(!b.isPlayer&&!b.dead){let d=1e9;for(const f of foes(b))d=Math.min(d,dist(b,f));
-      if(b.type=='recluse'){if(b.skT>0){if(d<8)skillOff(b)}else if(d>14&&d<b.st.range*k.range&&!b.flee)skillOn(b)}
-      else if(b.type=='behemoth'){if(b.skT>0){b.idle=d>k.range+2?b.idle+dt:0;if(b.idle>2||b.flee)skillOff(b)}
+    if(!b.isPlayer&&!b.dead&&!NET.client&&!b.remote&&!b.hum){let d=1e9;for(const f of foes(b))d=Math.min(d,dist(b,f));
+      if(b.type=='lancelot'){if(b.skT>0){if(d>b.st.range+8)cancelSkill(b)}else if(d<=b.st.range+4&&b.hp<b.st.hp*.95)skillOn(b)}
+      else if(b.type=='recluse'){if(b.skT>0){if(d<8)cancelSkill(b)}else if(d>14&&d<b.st.range*k.range&&!b.flee)skillOn(b)}
+      else if(b.type=='behemoth'){if(b.skT>0){b.idle=d>k.range+2?b.idle+dt:0;if(b.idle>2||b.flee)cancelSkill(b)}
         else if(!b.flee&&!(b.inv>0)&&foes(b).filter(f=>!(f.inv>0)&&dist(b,f)<=k.range-2).length>=2)skillOn(b)}
       else if(b.type=='rhino'){if(d>4&&d<14&&foes(b).some(f=>dist(b,f)<14&&sentryClear(b.g.position.x,b.g.position.z,f.g.position.x,f.g.position.z)))skillOn(b)}
       else if(b.type=='buzzsaw'?d<=b.st.range+10:b.taktik?d<=b.st.range+6&&!(b.armorT>0):d<=b.st.range+3&&b.hp<b.st.hp*.85)skillOn(b)}}
   {const o=sentryLock(player)?'.35':'';for(const id of['gear','heal','boost','armor'])if($(id).style.opacity!==o)$(id).style.opacity=o}
   const bt=$('skill'),k=SKILL[player.type];if(!k)return;
-  const on=player.skT>0,wait=!on&&player.skCd>0,tx=on?(player.type=='recluse'||player.type=='behemoth'?'STOP':'ON'):wait?String(Math.ceil(player.skCd)):k.name;
+  const on=player.skT>0,wait=!on&&player.skCd>0,tx=on?(player.type=='recluse'||player.type=='behemoth'||player.type=='lancelot'?'STOP':'ON'):wait?String(Math.ceil(player.skCd)):k.name;
   if(bt.disabled!==wait)bt.disabled=wait;const lb=bt.lastElementChild;if(lb.textContent!==tx)lb.textContent=tx}
 $('skill').addEventListener('pointerdown',e=>{e.preventDefault();useSkill()});
 function mobilityTick(dt){
@@ -1975,7 +2141,7 @@ function heliTick(dt,t){
   if(!t){hShot=0;return}
   if(hMis<=0){heliMissile(player,heli,t);hMis=HMIS.cd}
   hShot+=dt;
-  if(hShot>=.5){hShot-=.5;t.hp=Math.max(1,t.hp-HGUN*(t.isPlayer&&armorT>0||t.type=='bruiser'&&t.skT>0?ARMOR.taken:1))}
+  if(hShot>=.5){hShot-=.5;chip(t,HGUN,heli.position.x,heli.position.z,player)}
   if(hShot<.08){const a=tracer.geometry.attributes.position;a.setXYZ(0,heli.position.x,heli.position.y,heli.position.z);a.setXYZ(1,t.g.position.x,2.8,t.g.position.z);a.needsUpdate=true;tracer.visible=true}
 }
 // Air Gear helicopters: a new airframe with one gear hanging underneath
@@ -1993,7 +2159,7 @@ function airHeli(kind){
   g.scale.setScalar(HS);return{g,head}}
 function airMake(b,kind){const a=airHeli(kind);if(b.team=='B')teamPaint(a.g,'B');
   a.g.position.set(b.g.position.x+3,6,b.g.position.z);S.add(a.g);
-  return{b,kind,h:a.g,cd:0,on:0,fx:0,gun:{x:0,z:0,y:3,team:b.team,cd:0,head:a.head,base:a.g,g:a.g,from:{team:b.team,isPlayer:b.isPlayer,name:b.name,st:{dmg:SENTRY.dmg}}}}}
+  return{b,kind,h:a.g,cd:0,on:0,fx:0,gun:{x:0,z:0,y:3,team:b.team,cd:0,head:a.head,base:a.g,g:a.g,from:{type:b.type,team:b.team,isPlayer:b.isPlayer,name:b.name,st:{dmg:SENTRY.dmg}}}}}
 function airTick(o,dt){
   const b=o.b,p=b.g.position;o.h.visible=!b.dead;
   if(b.dead){o.on=0;o.cd=Math.max(0,o.cd-dt);return}
@@ -2002,19 +2168,20 @@ function airTick(o,dt){
   const t=b.aim&&!b.aim.dead?b.aim.g.position:null;
   o.h.rotation.y=t?Math.atan2(t.x-o.h.position.x,t.z-o.h.position.z):b.g.rotation.y;
   if(o.kind=='airheal'){
-    if(!b.isPlayer&&o.cd<=0&&b.hp<=b.st.hp*AIR.healAt){o.on=AIR.healDur;o.cd=AIR.healCd;if(b.isPlayer)toast('AIR HEAL!')}
+    if(!b.isPlayer&&!b.hum&&!NET.client&&o.cd<=0&&b.hp<=b.st.hp*AIR.healAt){o.on=AIR.healDur;o.cd=AIR.healCd;gearNet(b,'airheal');if(b.isPlayer)toast('AIR HEAL!')}
     if(o.on>0){for(const m of bots)if(m.team==b.team&&!m.dead&&dist(b,m)<=HR)m.hp=Math.min(m.st.hp,m.hp+AIR.healRate*dt);
       o.fx+=dt;if(o.fx>.15){o.fx=0;puff(p.x+(Math.random()-.5)*2,3.3,p.z+(Math.random()-.5)*2,.9,0x6fd36a)}}
   }else if(o.kind=='airemp'){
-    if(!b.isPlayer&&o.cd<=0&&foes(b).some(m=>!(m.inv>0)&&dist(b,m)<EMP.r)){empBlast(b);o.cd=AIR.empCd}
+    if(!b.isPlayer&&!b.hum&&!NET.client&&o.cd<=0&&foes(b).some(m=>!(m.inv>0)&&dist(b,m)<EMP.r)){empBlast(b);o.cd=AIR.empCd;gearNet(b,'airemp')}
   }else{
     const placed=disps.some(d=>d.sentry&&d.owner===b);o.h.children[2].visible=!placed; // sentry hilang dari heli kalau sudah ditaruh
-    if(!b.isPlayer&&o.cd<=0&&!placed&&foes(b).some(m=>!(m.inv>0)&&dist(b,m)<SENTRY.r)){placeSentry(b);o.cd=SENTRY.botCd}
+    if(!b.isPlayer&&!b.hum&&!NET.client&&o.cd<=0&&!placed&&foes(b).some(m=>!(m.inv>0)&&dist(b,m)<SENTRY.r)){placeSentry(b);o.cd=SENTRY.botCd}
   }
 }
 let myAir=null;
 const AIRNAME={airheal:'HEAL',airemp:'EMP',airsentry:'SENTRY'};
 function useAir(){const o=myAir;if(!o||over||player.dead||player.stun>0||o.cd>0)return;
+  gearNet(player,o.kind);
   if(o.kind=='airheal'){o.on=AIR.healDur;o.cd=AIR.healCd;toast('AIR HEAL!')}
   else if(o.kind=='airemp'){empBlast(player);o.cd=AIR.empCd;toast('AIR EMP!')}
   else{placeSentry(player);o.cd=SENTRY.cd;toast('AIR SENTRY!')}}
@@ -2024,23 +2191,26 @@ function myAirReset(){if(myAir){S.remove(myAir.h);myAir=null}const k=has('air')&
 const bh=[];
 function botHeliReset(){
   bh.forEach(o=>{S.remove(o.h);if(o.l)S.remove(o.l)});bh.length=0;
-  for(const b of bots){if(b.isPlayer||!b.lo.air)continue;
-    if(b.lo.air!='heli'){bh.push(airMake(b,b.lo.air));continue}
+  for(const b of bots)if(!b.isPlayer)botHeli(b);
+}
+function botHeli(b){
+    if(!b.lo.air)return;
+    if(b.lo.air!='heli'){bh.push(airMake(b,b.lo.air));return}
     const h=heli.clone(true),l=new THREE.Line(tracer.geometry.clone(),tracer.material);l.frustumCulled=false;l.visible=false;
     if(b.team=='B')h.traverse(o=>{if(!o.isMesh)return;o.material=o.material.clone();const c={};o.material.color.getHSL(c);if(c.h>.2&&c.h<.5&&c.s>.2)o.material.color.setHSL(0,c.s,c.l)});
-    h.position.set(b.g.position.x+3,6,b.g.position.z);S.add(h,l);bh.push({b,h,l,s:0})}
+    h.position.set(b.g.position.x+3,6,b.g.position.z);S.add(h,l);bh.push({b,h,l,s:0});
 }
 function botHeliTick(dt){
   for(const o of bh){if(o.kind){airTick(o,dt);continue}const b=o.b,p=b.g.position,t=b.aim&&!b.aim.dead?b.aim:null;o.h.visible=!b.dead;o.l.visible=false;if(b.dead)continue;
     let f=b;
-    if(b.team=='B'&&b.hp>=b.st.hp*.7){let low=.7;for(const m of bots)if(m.team==b.team&&!m.dead&&m.hp/m.st.hp<low){low=m.hp/m.st.hp;f=m}}
+    if(b.team=='B'&&!b.hum&&b.hp>=b.st.hp*.7){let low=.7;for(const m of bots)if(m.team==b.team&&!m.dead&&m.hp/m.st.hp<low){low=m.hp/m.st.hp;f=m}}
     const q=f.g.position;
     o.h.position.lerp(new THREE.Vector3(q.x+Math.cos(yaw)*3.2,5.8,q.z-Math.sin(yaw)*3.2),Math.min(1,dt*4));o.h.children[1].rotation.y+=25*dt;
     o.h.rotation.y=t?Math.atan2(t.g.position.x-o.h.position.x,t.g.position.z-o.h.position.z):b.g.rotation.y;
-    f.hp=Math.min(f.st.hp,f.hp+3*dt);
+    if(!b.hum)f.hp=Math.min(f.st.hp,f.hp+3*dt); // a human's heli only shoots, same as offline
     if(!t||Math.hypot(t.g.position.x-o.h.position.x,t.g.position.z-o.h.position.z)>CFG.range){o.s=0;continue}
     o.mis=Math.max(0,(o.mis??3)-dt);if(o.mis<=0){heliMissile(b,o.h,t);o.mis=HMIS.cd}
-    o.s+=dt;if(o.s>=.5){o.s-=.5;t.hp=Math.max(1,t.hp-HGUN*(t.isPlayer&&armorT>0||t.type=='bruiser'&&t.skT>0?ARMOR.taken:1))}
+    o.s+=dt;if(o.s>=.5){o.s-=.5;chip(t,HGUN,o.h.position.x,o.h.position.z,b)}
     if(o.s<.08){const a=o.l.geometry.attributes.position;a.setXYZ(0,o.h.position.x,o.h.position.y,o.h.position.z);a.setXYZ(1,t.g.position.x,2.8,t.g.position.z);a.needsUpdate=true;o.l.visible=true}
   }
 }
@@ -2071,7 +2241,7 @@ function respawnTick(b,dt){
   const k=Math.min(1,(t-1.5)/2.5),off=(1-k)*25*(b.team=='A'?1:-1),drop=Math.max(0,t-4);
   b.g.position.set(h.x+off,6*(1-drop*drop),h.z);
   b.carrier.position.set(h.x+off+drop*14,10+drop*6,h.z);b.carrier.rotation.y=off>0?-Math.PI/2:Math.PI/2;b.carrier.children[1].rotation.y+=25*dt;
-  if(b.dead<=0){skillOff(b);if(b.bhm){b.sm=0;behemothPose(b)}b.kt=0;b.skCd=0;b.dead=0;b.spin=0;b.stun=b.air=b.gcd=0;b.cdA=b.cdS=b.cdM=b.cdD=b.boostT=b.armorT=b.hT=0;if(b.sh)b.sh.visible=false;b.flee=false;b.hp=b.st.hp;b.inv=2;b.g.position.copy(h);b.bar.visible=true;
+  if(b.dead<=0){skillOff(b);if(b.bhm){b.sm=0;behemothPose(b)}b.kt=0;b.skCd=0;b.dead=0;b.spin=0;b.stun=b.air=b.gcd=0;b.cdA=b.cdS=b.cdM=b.cdD=b.boostT=b.armorT=b.hT=0;if(b.sh)b.sh.visible=false;b.flee=false;b.lances=0;b.hp=b.st.hp;b.inv=2;b.g.position.copy(h);b.bar.visible=true;
     for(let i=0;i<10;i++)puff(h.x+Math.cos(i*.63)*2,.5,h.z+Math.sin(i*.63)*2,2,0xbfae8a)}
 }
 function deathTick(dt){
@@ -2249,9 +2419,10 @@ function update(dt){
   gearTick(dt);healTick(dt);mobilityTick(dt);newGearTick(dt);
   const sy=Math.sin(yaw),cy=Math.cos(yaw);
   for(const b of bots){
-    if(b.dead>0){b.path=null;respawnTick(b,dt);continue}
-    if(b.inv>0){b.inv-=dt;b.hp=b.st.hp;if(!b.lbl){b.lbl=kebal();if(b.type=='behemoth')b.lbl.position.y=9;b.g.add(b.lbl)}b.lbl.visible=b.inv>0}
+    if(b.dead>0){b.path=null;if(b.remote||b.hum){for(const c of['cdA','cdS','cdM','cdD','cdH'])b[c]=Math.max(0,(b[c]||0)-dt);b.boostT=b.armorT=b.hT=0;if(b.sh)b.sh.visible=false}respawnTick(b,dt);continue}
+    if(b.inv>0){b.inv-=dt;b.hp=b.st.hp;if(!b.lbl){b.lbl=kebal();if(b.type=='behemoth')b.lbl.position.y=9;else if(b.type=='lancelot')b.lbl.position.y=8.4;b.g.add(b.lbl)}b.lbl.visible=b.inv>0}
     if(b.stun>0){b.stun-=dt;if((b.fz=(b.fz||0)+dt)>.12){b.fz=0;const q=b.g.position;puff(q.x,4,q.z,1.1,0x5ad8ff)}}
+    lanceTick(b,dt);
     let mx=0,mz=0;const fl=foes(b);
     // pick target
     let tg=null;
@@ -2273,13 +2444,13 @@ function update(dt){
         if(w&&dist(b,w)<=b.st.range&&sentryClear(b.g.position.x,b.g.position.z,w.g.position.x,w.g.position.z))tg=w}
       [mx,mz]=(NET.client||b.remote)?NET.follow(b,dt):botMove(b,n,dt);
       if(b.type=='recluse'&&b.skT>0)mx=mz=0;
-      if(!NET.on)botGear(b,n,mx,mz,dt);
+      botGear(b,n,mx,mz,dt);
     }
-    let sp=b.st.speed*(b.isPlayer?(boostT>0?BOOST.speed:1):(b.boostT>0?BOOST.speed:1)*.8);
+    let sp=b.st.speed*slowOf(b)*(b.isPlayer?(boostT>0?BOOST.speed:1):(b.boostT>0?BOOST.speed:1)*.8);
     if(b.air>0){b.air=Math.max(0,b.air-dt);const k=1-b.air/JUMP.dur;b.g.position.y=JUMP.height*4*k*(1-k);mx=b.jx;mz=b.jz;sp=b.st.speed*JUMP.speed}
     if(b.skT>0&&b.type=='rhino'){if(b.stun>0)skillOff(b);else{mx=b.cx;mz=b.cz;sp=b.st.speed*SKILL.rhino.speed;seruduk(b)}}
     if(b.skT>0){if(b.type=='buzzsaw'){sp*=SKILL.buzzsaw.speed;
-        if(!b.isPlayer&&b.taktik&&tg&&tg.g&&!(b.air>0)){ // Taktik Buzzsaw: zigzag untuk menghindari peluru
+        if(!b.isPlayer&&!NET.client&&b.taktik&&tg&&tg.g&&!(b.air>0)){ // Taktik Buzzsaw: zigzag untuk menghindari peluru
           b.zt=(b.zt||0)+dt;
           let fx=tg.g.position.x-b.g.position.x,fz=tg.g.position.z-b.g.position.z;const d=Math.hypot(fx,fz)||1;fx/=d;fz/=d;
           let maju=d>8?.7:0; // maju sambil zigzag, berhenti maju kalau sudah dekat
@@ -2312,7 +2483,7 @@ function update(dt){
     if(tg){
       const a=Math.atan2(tg.g.position.x-b.g.position.x,tg.g.position.z-b.g.position.z);
       let d=a-b.g.rotation.y-b.tg.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));
-      b.lost=0;b.tg.rotation.y+=Math.max(-6*dt,Math.min(6*dt,d));
+      b.lost=0;const tr=b.type=='lancelot'?2.5:6;b.tg.rotation.y+=Math.max(-tr*dt,Math.min(tr*dt,d));
       aimed=!(b.stun>0)&&Math.abs(d)<.3&&dist(b,tg)<=b.st.range;
     }else if(b.isPlayer){
       b.lost=(b.lost||0)+dt;
@@ -2542,7 +2713,7 @@ function beginMatch(){
 function renameBot(b,name,human){
   b.name=name;
   for(const c of b.g.children.slice())if(c.isSprite&&c.renderOrder==6&&Math.abs(c.scale.x-3)<.01){b.g.remove(c);c.material.map.dispose();c.material.dispose()}
-  const lb=labelNama(name,human?'#d98a00':b.team=='A'?'#1f3fd0':'#c4221a');if(b.type=='behemoth')lb.position.y=8.3;b.g.add(lb);
+  const lb=labelNama(name,human?'#d98a00':b.team=='A'?'#1f3fd0':'#c4221a');if(b.type=='behemoth')lb.position.y=8.3;else if(b.type=='lancelot')lb.position.y=7.6;b.g.add(lb);
 }
 // A bot leaves its slot (vanishes in a puff) and the slot's new owner drops in by helicopter at the base, like a respawn
 function dropIn(b){
@@ -2550,6 +2721,7 @@ function dropIn(b){
   const p=b.g.position;if(b.g.visible)puff(p.x,.5,p.z,2.2,0xbfae8a);
   b.dead=3.5;b.moved=false;b.g.visible=false;b.bar.visible=false;b.killer=null;
 }
+NET.rename=renameBot;
 const clean=s=>String(s||'Player').replace(/[<>&"]/g,'').slice(0,14)||'Player';
 const humans=()=>bots.filter(b=>b===player||b.remote).length;
 // bots order is A0,B0,A1,B1,...: index = slot*2 + (team B ? 1 : 0)
@@ -2564,56 +2736,58 @@ NET.follow=function(b,dt){
   const p=b.g.position,dx=t.x-p.x,dz=t.z-p.z,d=Math.hypot(dx,dz);
   if(d>10){p.x=t.x;p.z=t.z;return[0,0]}
   if(d<.15)return[0,0];
-  const mag=Math.min(1.4,d/(b.st.speed*.8*dt+1e-6));return[dx/d*mag,dz/d*mag];
+  const mag=Math.min(1.4,d/(b.st.speed*slowOf(b)*(b.boostT>0?BOOST.speed:1)*(b.type=='buzzsaw'&&b.skT>0?SKILL.buzzsaw.speed:1)*.8*dt+1e-6));return[dx/d*mag,dz/d*mag];
 };
 // ---- HOST ----
 function startHost(){
   Object.assign(NET,{on:1,host:1,client:0,gone:[],myIdx:0,fix:null});started=1;
   sref.onDisconnect().remove();
-  for(const k of['snap','roster','init','req','pos','rej','chat'])sref.child(k).remove();
-  beginMatch();renameBot(player,clean(nick),1);
-  sref.child('init').set({rh:rhinoSlot,bh:bhmSlot});pushRoster();
+  for(const k of['snap','roster','init','req','pos','rej','chat','act','fx'])sref.child(k).remove();
+  beginMatch();renameBot(player,clean(nick),1);stagger();
+  sref.child('init').set({rh:rhinoSlot,bh:bhmSlot,lc:lcSlot});pushRoster();
   timers.push(setInterval(()=>sref.child('meta').update({beat:TS,n:humans()}),2000));
   timers.push(setInterval(sendSnap,SEND));startChat();
+  listen(sref.child('act'),'child_added',s=>{const e=s.val();s.ref.remove();const b=e&&bots.find(x=>x.remote==e.u);if(b)NET.act(b,e)});
   listen(sref.child('req'),'child_added',s=>hostJoin(s.key,s.val()));
   listen(sref.child('req'),'child_removed',s=>hostLeave(s.key));
   listen(sref.child('pos'),'value',s=>{const v=s.val()||{};
     for(const k in v){const b=bots.find(x=>x.remote==k);if(!b)continue;
-      if(b.dead>0){b.net=null;continue}
-      const q=v[k],L=H-1.2;b.net={x:Math.max(-L,Math.min(L,+q.x||0)),z:Math.max(-L,Math.min(L,+q.z||0))}}});
+      if(b.dead>0||v[k].d!==(b.dc||0)){b.net=null;continue}
+      const q=v[k],L=H-1.2;b.aimA=Number.isFinite(q.a)?q.a:null;b.net={x:Math.max(-L,Math.min(L,+q.x||0)),z:Math.max(-L,Math.min(L,+q.z||0))}}});
 }
-function pushRoster(){sref.child('roster').set(bots.map(b=>({n:b.name,h:b===player?uid:(b.remote||0)})));sref.child('meta').update({n:humans()})}
+function pushRoster(){sref.child('roster').set(bots.map(b=>({n:b.name,h:b===player?uid:(b.remote||0),lo:b.lo,...(b.info||{})})));sref.child('meta').update({n:humans()})}
 function hostJoin(k,v){
   if(bots.some(b=>b.remote==k))return;
   const b=freeSlot();if(!b){sref.child('req/'+k).remove();return}
   const nm=clean(v&&v.n),old=b.name;
   toast(old+' LEAVE THE GAME!',b.team=='B'); // the bot leaves first, then the player joins
+  if(b.dead>0&&!b.moved)b.dead=Math.min(b.dead,3.5);b.joinAt=0;
   dropIn(b);b.jc=(b.jc||0)+1; // jc tells the clients to do the same
-  b.remote=k;b.net=null;b.hum=k;renameBot(b,nm,1);
+  b.remote=k;b.net=null;b.hum=k;b.name=nm;remake(b,cleanInfo(v));setLo(b,v&&v.lo);
   setTimeout(()=>{if(NET.host&&b.remote==k)toast(nm+' JOINED THE GAME!',b.team=='B')},1300);
   pushRoster();
 }
 function hostLeave(k){
   const b=bots.find(x=>x.remote==k);if(!b)return;
-  toast(b.name+' LEAVE THE GAME!',b.team=='B');b.remote=0;b.net=null;b.hum=0;renameBot(b,namaBot(),0);pushRoster();
+  toast(b.name+' LEAVE THE GAME!',b.team=='B');b.remote=0;b.net=null;b.hum=0;b.name=namaBot();remake(b,null);setLo(b,b.lo);dropIn(b);b.jc=(b.jc||0)+1;pushRoster();
 }
 function sendSnap(){
   if(!NET.host||inMenu||!sref)return;
-  const p=bots.map(b=>[Math.round(b.g.position.x*10),Math.round(b.g.position.z*10),Math.ceil(Math.max(0,b.hp)),Math.round((b.dead||0)*10),b.dc||0,b.jc||0,b.killer?bots.indexOf(b.killer):-1].join(',')).join(';');
-  sref.child('snap').set({t:Math.round(timeLeft*10),a:score.A,b:score.B,g:NET.gone.join(','),p,k:++seq});
+  const p=bots.map(b=>[Math.round(b.g.position.x*10),Math.round(b.g.position.z*10),Math.ceil(Math.max(0,b.hp)),Math.round((b.dead||0)*10),b.dc||0,b.jc||0,b.killer?bots.indexOf(b.killer):-1,b.lances||0].join(',')).join(';');
+  sref.child('snap').set({t:Math.round(timeLeft*10),a:score.A,b:score.B,g:NET.gone.join(','),d:NET.dispPack(),w:bots.map((b,i)=>b.joinAt>performance.now()?i+':'+Math.round((b.joinAt-performance.now())/100):'').filter(x=>x).join(','),p,k:++seq});
 }
 // ---- CLIENT ----
 function joinClient(){
   sref.child('init').once('value',s=>{
     const I=s.val();if(!I){msg('SERVER IS NOT READY, TRY AGAIN');sref=null;return}
-    const rq=sref.child('req/'+uid);rq.set({n:clean(nick),t:TS});rq.onDisconnect().remove();sref.child('pos/'+uid).onDisconnect().remove();
+    const rq=sref.child('req/'+uid);const me=myInfo();rq.set({n:clean(nick),ts:TS,...me,lo:gearOf(pick).eq});rq.onDisconnect().remove();sref.child('pos/'+uid).onDisconnect().remove();
     started=0;
     const to=setTimeout(()=>{if(!started){rq.remove();msg('SERVER FULL OR HOST NOT RESPONDING');NET.leave()}},7000);
     listen(sref.child('roster'),'value',r=>{
       const R=r.val();if(!R)return;
       if(!started){const idx=R.findIndex(x=>x&&x.h==uid);if(idx<0)return;
         clearTimeout(to);started=1;
-        Object.assign(NET,{on:1,client:1,host:0,myIdx:idx,fix:{rh:I.rh,bh:I.bh},gone:[]});applied=0;lastSnap=performance.now();
+        Object.assign(NET,{on:1,client:1,host:0,myIdx:idx,fix:{rh:I.rh,bh:I.bh,lc:I.lc},gone:[],lobby:0});applied=0;lastSnap=performance.now();
         beginMatch();applyRoster(R,true);startClient();if(player)dropIn(player)}
       else applyRoster(R,false)});
   },()=>msg('CANNOT CONNECT TO FIREBASE'));
@@ -2621,17 +2795,21 @@ function joinClient(){
 function applyRoster(R,first){
   R.forEach((x,i)=>{const b=bots[i];if(!x||!b)return;
     const was=b.name,wasH=!!b.hum;
+    if(b!==player){const info=x.h?cleanInfo(x):null;
+      if((info?JSON.stringify(info):'')!==(b.hk||'')){b.name=x.n;remake(b,info);setLo(b,x.lo)}}
     if(b.name!==x.n)renameBot(b,x.n,!!x.h);
     if(!first&&!!x.h!==wasH){
       toast(was+' LEAVE THE GAME!',b.team=='B');
       if(x.h)setTimeout(()=>{if(NET.client)toast(x.n+' JOINED THE GAME!',b.team=='B')},1300)}
-    b.hum=x.h||0});
+    b.hum=x.h||0;
+    const lo=cleanLo(x.lo,b.type);if(b!==player&&JSON.stringify(lo)!==JSON.stringify(cleanLo(b.lo,b.type)))setLo(b,lo)});
 }
 function startClient(){
   listen(sref.child('snap'),'value',onSnap);startChat();
+  listen(sref.child('fx'),'child_added',s=>{const e=s.val();if(e&&!(now()-e.ts>3000))NET.onFx(e)});
   listen(sref.child('meta'),'value',s=>{if(started&&NET.client&&!s.val())hostGone()});
-  timers.push(setInterval(()=>{if(!NET.client||inMenu||!player)return;
-    sref.child('pos/'+uid).set({x:+player.g.position.x.toFixed(1),z:+player.g.position.z.toFixed(1)})},SEND));
+  timers.push(setInterval(()=>{if(!NET.client||inMenu||!player||player.dead>0)return;
+    sref.child('pos/'+uid).set({x:+player.g.position.x.toFixed(1),z:+player.g.position.z.toFixed(1),d:player.dcSeen??-1,a:+(player.g.rotation.y+player.tg.rotation.y).toFixed(2)})},SEND));
   timers.push(setInterval(()=>{if(NET.client&&performance.now()-lastSnap>9000)hostGone()},2000));
 }
 function onSnap(s){
@@ -2639,11 +2817,22 @@ function onSnap(s){
   timeLeft=v.t/10;score.A=v.a;score.B=v.b;
   if(v.g){const ids=v.g.split(',');for(let k=applied;k<ids.length;k++){const id=+ids[k],j=obs.findIndex(o=>o.id===id);if(j>=0){S.remove(obs[j].m);obs.splice(j,1)}}applied=ids.length}
   v.p.split(';').forEach((r,i)=>{const b=bots[i];if(!b)return;const a=r.split(',').map(Number);
-    b.hp=a[2];if(b!==player)b.net={x:a[0]/10,z:a[1]/10};
+    b.hp=a[2];b.lances=a[7]|0;if(b!==player)b.net={x:a[0]/10,z:a[1]/10};
     {const jc=a[5]|0;if(b.jcSeen===undefined)b.jcSeen=jc;else if(jc!==b.jcSeen){b.jcSeen=jc;dropIn(b)}} // a bot was replaced by a player
     if(b.dcSeen===undefined)b.dcSeen=a[4];
     else if(a[4]!==b.dcSeen){b.dcSeen=a[4];if(!(b.dead>0)){b.dead=Math.max(.1,a[3]/10);b.moved=false;b.killer=a[6]>=0?bots[a[6]]:null;if(b===player&&b.killer)toast(b.killer.name+' has Killed you '+b.name+'!',true);dieFx(b)}}});
+  if(!NET.lobby){NET.lobby=1;const id=matchId;
+    for(const r of(v.w?v.w.split(','):[])){const[i,t]=r.split(':').map(Number),b=bots[i];if(!b||b===player)continue;
+      b.dead=3.5+t/10;b.moved=false;b.g.visible=false;b.bar.visible=false;
+      setTimeout(()=>{if(NET.client&&id==matchId&&!b.hum)toast(b.name+' JOINED THE GAME!',b.team=='B')},t*100)}}
+  NET.dispSync(v.d||'');
 }
+// gear events: host broadcasts on fx (kept a few seconds), clients ask the host on act
+NET.emit=function(e){
+  if(!sref)return;
+  if(NET.host){const r=sref.child('fx').push({...e,ts:TS});setTimeout(()=>r.remove(),4000)}
+  else if(e.k!='dead')sref.child('act').push({...e,u:uid});
+};
 function hostGone(){if(!NET.client)return;NET.leave();openMenu();setTimeout(()=>{$('modes').classList.add('open');showMView('mon');msg('HOST DISCONNECTED');setTimeout(NET.refresh,1500)},50)}
 // ---- CHAT (Firebase: servers/<id>/chat) ----
 const CHAT_MAX=60,CHAT_GAP=1200,CHAT_SHOW=9000;
