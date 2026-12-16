@@ -148,6 +148,8 @@ button{box-shadow:0 4px 0 rgba(0,0,0,.4),inset 0 5px 0 rgba(255,255,255,.3)}
 .srv{display:flex;justify-content:space-between;align-items:center;width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:3px solid #000;border-radius:10px;color:#fff;background:linear-gradient(#777,#444);text-shadow:2px 2px 0 #000}
 .srv.open{background:linear-gradient(#6cf06c,#16a52a)}.srv.full{background:linear-gradient(#ff6a55,#d01f14);opacity:.7}
 .srv b{font-size:13px;color:#ffe14a}.srv:active{transform:translateY(2px)}
+#monline{max-height:55vh;overflow-y:auto}.srv.mk{background:linear-gradient(#5ab0ff,#1f5fd0)}
+.srvname{width:100%;height:46px;box-sizing:border-box;padding:0 10px;border:3px solid #000;border-radius:10px;outline:none;background:#1b3ff0;color:#fff;text-align:center;text-transform:uppercase;font-family:inherit;font-size:16px;text-shadow:2px 2px 0 #000;user-select:text;-webkit-user-select:text;touch-action:manipulation}.srvname:focus{background:#2a52ff}
 .srvmsg{color:#fff;font-size:13px;text-align:center;padding:14px;text-shadow:2px 2px 0 #000}
 #mback{font-size:12px;padding:8px 26px;border:3px solid #000;background:#555;color:#fff}
 @media (max-height:560px){#modes{gap:8px;padding:6px}.mview{gap:8px}.mview>button{font-size:16px;padding:10px}#monline{min-height:44px}}
@@ -391,8 +393,6 @@ button{box-shadow:0 4px 0 rgba(0,0,0,.4),inset 0 5px 0 rgba(255,255,255,.3)}
   </div></div>
 </div>
 </div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
@@ -1078,6 +1078,10 @@ function bulletTick(dt){
 // Coins: 10 per player kill, paid out only when the match ends. Saved in the browser when possible.
 const COIN_PER_KILL=30,COIN_MATCH={VICTORY:200,DRAW:150,DEFEAT:100};let pKills=0,coins=0;
 try{coins=parseInt(localStorage.getItem('warengine_coins'))||0}catch(e){}
+// Starter money: a brand-new player (no saved coins yet) starts with 200 coins, given only once
+const STARTER_COINS=200;
+try{if(localStorage.getItem('warengine_coins')===null&&!localStorage.getItem('warengine_starter')){coins=STARTER_COINS;localStorage.setItem('warengine_coins',coins)}
+  localStorage.setItem('warengine_starter','1')}catch(e){}
 function showCoins(){$('money').textContent=coins}showCoins();
 // Rank: XP from finished matches, saved between sessions
 const RANKS=[['BEGINNER',0],['SOLDIER',100],['VETERAN',300],['ACE',700],['CAPTAIN',1500]],WIN_XP={VICTORY:30,DRAW:15,DEFEAT:5},KILL_XP=10;
@@ -1109,7 +1113,7 @@ let ups={};
 try{ups=JSON.parse(localStorage.getItem('warengine_upgrades'))||{}}catch(e){}
 for(const t in ups)if(typeof ups[t]=='number')ups[t]={hp:ups[t]}; // keep HP levels from the older save
 function kill(v,by){
-  if(NET.client)return;if(v.dead)return;if(v.inv>0){v.hp=v.st.hp;return}v.dead=5;v.dc=(v.dc||0)+1;v.killer=by;v.moved=false;dieFx(v);score[by.team]++;
+  if(NET.client)return;if(v.dead)return;if(v.inv>0){v.hp=v.st.hp;return}v.dead=NET.on?7:5;v.dc=(v.dc||0)+1;v.killer=by;v.moved=false;dieFx(v);score[by.team]++;
   if(by.isPlayer){setStreak(streak+1);pKills++}if(v.isPlayer){setStreak(0)}
   if(by.isPlayer)toast(by.name+' Killed '+v.name+'!');else if(v.isPlayer)toast(by.name+' has Killed you '+v.name+'!',true);
 }
@@ -1178,7 +1182,7 @@ const TAP_FIRE=false,fireIds=new Set();let fireT=0;
 ui.addEventListener('pointerdown',e=>{
   if(inMenu||e.target.tagName=='BUTTON')return;
   if(e.clientX>=GW()/2||e.pointerType=='mouse'){fireIds.add(e.pointerId);fireT=.6} // the left half is the joystick area: touching it never fires
-  if(e.clientX<GW()/2&&jId==null){jId=e.pointerId;jo={x:e.clientX,y:e.clientY};joyEl.style.left=jo.x+'px';joyEl.style.top=jo.y+'px'}
+  if(e.clientX<GW()/2){jId=e.pointerId;jo={x:e.clientX,y:e.clientY};joyEl.style.left=jo.x+'px';joyEl.style.top=jo.y+'px'}
   else if(e.clientX>=GW()/2&&cId==null){cId=e.pointerId;cx=e.clientX;dragY=e.clientY;cStart=performance.now();cMoved=0}
   ui.setPointerCapture&&ui.setPointerCapture(e.pointerId);
 });
@@ -1194,6 +1198,11 @@ function up(e){
   if(e.pointerId==cId){cId=null;if(cMoved<10&&performance.now()-cStart<300)switchTarget()}
 }
 ui.addEventListener('pointerup',up);ui.addEventListener('pointercancel',up);
+// Joystick safety: if the release event is ever lost (keyboard opening, system gesture, menu, app switch), reset everything
+function joyReset(){jId=null;cId=null;joy={x:0,y:0};joyEl.style.left=joyEl.style.top='';knob.style.transform='';fireIds.clear()}
+ui.addEventListener('lostpointercapture',up);
+addEventListener('blur',joyReset);addEventListener('pagehide',joyReset);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)joyReset()});
 $('again').onclick=()=>{if(NET.on){openMenu();return}setup();stagger()};
 // BANK: borrow coins (up to 10,000) and pay them back. 10% interest, 5 matches to repay.
 // Punishment when late: one-time 20% late fee, then the Bank takes 50% of every match reward until the debt is paid.
@@ -1553,7 +1562,7 @@ function renderMenuRobot(now){
     if(mPtr.size==2){const[a,b]=[...mPtr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(mPinch)mZoom=clampZ(mZoom*mPinch/d);mPinch=d}});
   const end=e=>{mPtr.delete(e.pointerId);mPinch=0};m.addEventListener('pointerup',end);m.addEventListener('pointercancel',end);
   m.addEventListener('wheel',e=>{if(!free(e))return;e.preventDefault();mZoom=clampZ(mZoom*(1+e.deltaY*.001))},{passive:false})}
-function openMenu(){if(NET.on)NET.leave();demo=true;$('modes').classList.remove('open');$('exitbox').classList.remove('open');$('isound').classList.toggle('off',muted);setup();over=false;timeLeft=1e9;inMenu=true;ring.visible=false;$('menu').style.display='flex';ui.classList.add('inmenu');buildMenuRobot()}
+function openMenu(){joyReset();if(NET.on)NET.leave();demo=true;$('modes').classList.remove('open');$('exitbox').classList.remove('open');$('isound').classList.toggle('off',muted);setup();over=false;timeLeft=1e9;inMenu=true;ring.visible=false;$('menu').style.display='flex';ui.classList.add('inmenu');buildMenuRobot()}
 $('tomenu').onclick=openMenu;
 var matchId=0,preMatch=false,bannerOn=false;const DRONE_R=85,DRONE_H=75;
 // 4V4 flow: loading bar -> mode banner over a drone view of the arena -> Garage (pick robot / gear; the BACK button becomes PLAY) -> match
@@ -2120,6 +2129,7 @@ function demoCam(dt){
 // Loop
 let timeLeft=180,over=false,last=performance.now();
 $('hpseg').innerHTML='<i></i>'.repeat(10);setTimeout(()=>$('hint').style.opacity=0,7000);
+let specK=0,specX=0,specZ=0; // kill-cam blend: 0 = own robot, 1 = killer
 function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min((now-last)/1000,.05);last=now;
@@ -2133,7 +2143,13 @@ function frame(now){
   yaw+=(yawT-yaw)*Math.min(1,dt*10);
   if(keys.ArrowUp)pitchT=clampPitch(pitchT-1.4*dt);if(keys.ArrowDown)pitchT=clampPitch(pitchT+1.4*dt);
   pitch+=(pitchT-pitch)*Math.min(1,dt*10);
-  const p=(demo&&dTarget?dTarget:player).g.position;
+  const pp=(demo&&dTarget?dTarget:player).g.position;let p=pp;
+  { // Online kill-cam: after you die the camera watches your killer until your helicopter arrives
+    const kb=NET.on&&!demo&&player.dead>0&&!player.moved&&player.killer&&player.killer!==player&&player.killer.g?player.killer:null;
+    if(kb){specX=kb.g.position.x;specZ=kb.g.position.z}
+    specK+=((kb?1:0)-specK)*Math.min(1,dt*4);if(!kb&&specK<.01)specK=0;
+    if(specK>0)p={x:pp.x+(specX-pp.x)*specK,z:pp.z+(specZ-pp.z)*specK};
+  }
   const d=cam.aspect<1?DIST*1.35:DIST; // pull back a bit on portrait screens
   // below the orbit limit the camera stays low and aims upward instead of going under the floor
   const orbit=Math.max(-.08,pitch),lift=(orbit-pitch)*30,ahead=AHEAD*Math.cos(orbit);
@@ -2454,31 +2470,72 @@ function ready(){
   try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();TS=firebase.database.ServerValue.TIMESTAMP;
     db.ref('.info/serverTimeOffset').on('value',s=>{off=s.val()||0});return true}catch(e){console.error(e);return false}
 }
+// Firebase SDK is loaded only when ONLINE is opened, so the menu starts faster
+let fbBusy=0;
+function loadFB(ok,fail){
+  if(window.firebase)return ok();
+  if(fbBusy)return;fbBusy=1;
+  const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  const add=(u,next)=>{const e=document.createElement('script');e.src=u;e.onload=next;e.onerror=()=>{fbBusy=0;fail()};document.head.appendChild(e)};
+  add(B+'firebase-app-compat.js',()=>add(B+'firebase-database-compat.js',()=>{fbBusy=0;ok()}));
+}
 const listen=(ref,ev,fn)=>{ref.on(ev,fn);offs.push(()=>ref.off(ev,fn))};
 // ---- server list ----
 NET.refresh=function(){
   if(NET.on)return;
+  NET.form=0;
+  if(!window.firebase&&FIREBASE_CONFIG.databaseURL){msg('LOADING ONLINE...');loadFB(()=>{if(!NET.on)NET.refresh()},()=>msg('FIREBASE SDK NOT LOADED. CHECK YOUR INTERNET.'));return}
   if(!ready()){msg(FIREBASE_CONFIG.databaseURL?'FIREBASE SDK NOT LOADED. CHECK YOUR INTERNET.':'ONLINE NOT SET UP YET (FIREBASE CONFIG IS EMPTY)');return}
   clearInterval(NET.listT);
-  const go=()=>{if(!$('mon').classList.contains('open')||NET.on)return;
+  const go=()=>{if(!$('mon').classList.contains('open')||NET.on||sref||NET.form)return;
     db.ref('servers').once('value',s=>draw(s.val()||{}),()=>msg('CANNOT CONNECT TO FIREBASE'))};
   go();NET.listT=setInterval(go,2500);
 };
 function draw(v){
   if(NET.on)return;box().innerHTML='';
-  SERVERS.forEach((nm,i)=>{const id='s'+(i+1),m=(v[id]||{}).meta,live=!!m&&now()-m.beat<STALE,n=live?(m.n||1):0,full=n>=8;
-    const b=document.createElement('button');b.className='srv'+(full?' full':live?' open':'');
-    b.innerHTML='<span>'+nm+'</span><b>'+(live?(full?'FULL ':'')+n+'/8':'EMPTY')+'</b>';
-    b.onclick=()=>{if(full)return;sfx('click');enter(id,live)};box().appendChild(b)});
+  const list=[];
+  for(const id in v){const m=(v[id]||{}).meta;if(!m||!m.beat)continue;
+    const age=now()-m.beat;
+    if(age>=STALE){if(age>60000)db.ref('servers/'+id).remove();continue} // hide dead servers, clean up old ones
+    list.push({id,m,n:m.n||1})}
+  list.sort((x,y)=>y.n-x.n);
+  if(!list.length){const e=document.createElement('div');e.className='srvmsg';e.textContent='NO SERVERS YET';box().appendChild(e)}
+  list.forEach(({id,m,n})=>{const full=n>=8;
+    const b=document.createElement('button');b.className='srv'+(full?' full':' open');
+    const l=document.createElement('span');l.textContent=String(m.name||'SERVER').slice(0,24);
+    const c=document.createElement('b');c.textContent=(full?'FULL ':'')+n+'/8';
+    b.appendChild(l);b.appendChild(c);
+    b.onclick=()=>{if(full)return;sfx('click');enter(id)};box().appendChild(b)});
+  const mk=document.createElement('button');mk.className='srv mk';mk.innerHTML='<span>+ CREATE SERVER</span>';
+  mk.onclick=()=>{sfx('click');showCreate()};box().appendChild(mk);
 }
-function enter(id,live){sref=db.ref('servers/'+id);msg('CONNECTING...');live?joinClient():claim()}
-function claim(){
-  sref.child('meta').transaction(cur=>{if(cur&&now()-cur.beat<STALE)return;return{host:uid,beat:TS,n:1}},(err,ok)=>{
-    if(err||!ok){msg('SERVER IS BUSY, TRY AGAIN');sref=null;setTimeout(NET.refresh,1200);return}
-    startHost()},false);
+function enter(id){sref=db.ref('servers/'+id);msg('CONNECTING...');joinClient()}
+const srvName=v=>String(v||'').replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim().slice(0,22).toUpperCase();
+// Create form: the player types a name for the new server
+function showCreate(){
+  NET.form=1;box().innerHTML='';
+  const t=document.createElement('div');t.className='srvmsg';t.textContent='SERVER NAME:';
+  const inp=document.createElement('input');inp.type='text';inp.className='srvname';inp.maxLength=22;
+  inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');
+  inp.value=srvName(clean(nick)+"'S ROOM");
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')ok.click()}); // keep Space/letters from triggering game keys
+  const ok=document.createElement('button');ok.className='srv open';ok.innerHTML='<span>CREATE</span>';
+  ok.onclick=()=>{sfx('click');inp.blur();create(srvName(inp.value)||srvName(clean(nick)+"'S ROOM"))};
+  const bk=document.createElement('button');bk.className='srv';bk.innerHTML='<span>BACK</span>';
+  bk.onclick=()=>{sfx('click');NET.refresh()};
+  [t,inp,ok,bk].forEach(x=>box().appendChild(x));
+}
+function create(name){
+  NET.form=0;
+  const id='r'+Math.random().toString(36).slice(2,8);
+  sref=db.ref('servers/'+id);msg('CREATING SERVER...');
+  sref.child('meta').set({host:uid,beat:TS,n:1,name:name},err=>{
+    if(err){msg('CANNOT CREATE SERVER, TRY AGAIN');sref=null;setTimeout(NET.refresh,1200);return}
+    startHost()});
 }
 // ---- shared helpers ----
 function beginMatch(){
+  joyReset();
   $('modes').classList.remove('open');preMatch=false;demo=false;over=false;
   setup();toast('');inMenu=false;$('menu').style.display='none';$('menu').classList.remove('busy');ui.classList.remove('inmenu');
 }
@@ -2486,6 +2543,12 @@ function renameBot(b,name,human){
   b.name=name;
   for(const c of b.g.children.slice())if(c.isSprite&&c.renderOrder==6&&Math.abs(c.scale.x-3)<.01){b.g.remove(c);c.material.map.dispose();c.material.dispose()}
   const lb=labelNama(name,human?'#d98a00':b.team=='A'?'#1f3fd0':'#c4221a');if(b.type=='behemoth')lb.position.y=8.3;b.g.add(lb);
+}
+// A bot leaves its slot (vanishes in a puff) and the slot's new owner drops in by helicopter at the base, like a respawn
+function dropIn(b){
+  if(b.dead>0)return; // already respawning: the new owner just takes over that drop-in
+  const p=b.g.position;if(b.g.visible)puff(p.x,.5,p.z,2.2,0xbfae8a);
+  b.dead=3.5;b.moved=false;b.g.visible=false;b.bar.visible=false;b.killer=null;
 }
 const clean=s=>String(s||'Player').replace(/[<>&"]/g,'').slice(0,14)||'Player';
 const humans=()=>bots.filter(b=>b===player||b.remote).length;
@@ -2507,11 +2570,11 @@ NET.follow=function(b,dt){
 function startHost(){
   Object.assign(NET,{on:1,host:1,client:0,gone:[],myIdx:0,fix:null});started=1;
   sref.onDisconnect().remove();
-  for(const k of['snap','roster','init','req','pos','rej'])sref.child(k).remove();
+  for(const k of['snap','roster','init','req','pos','rej','chat'])sref.child(k).remove();
   beginMatch();renameBot(player,clean(nick),1);
   sref.child('init').set({rh:rhinoSlot,bh:bhmSlot});pushRoster();
   timers.push(setInterval(()=>sref.child('meta').update({beat:TS,n:humans()}),2000));
-  timers.push(setInterval(sendSnap,SEND));
+  timers.push(setInterval(sendSnap,SEND));startChat();
   listen(sref.child('req'),'child_added',s=>hostJoin(s.key,s.val()));
   listen(sref.child('req'),'child_removed',s=>hostLeave(s.key));
   listen(sref.child('pos'),'value',s=>{const v=s.val()||{};
@@ -2523,8 +2586,12 @@ function pushRoster(){sref.child('roster').set(bots.map(b=>({n:b.name,h:b===play
 function hostJoin(k,v){
   if(bots.some(b=>b.remote==k))return;
   const b=freeSlot();if(!b){sref.child('req/'+k).remove();return}
-  const nm=clean(v&&v.n);b.remote=k;b.net=null;b.hum=k;renameBot(b,nm,1);
-  toast(nm+' JOINED THE GAME!',b.team=='B');pushRoster();
+  const nm=clean(v&&v.n),old=b.name;
+  toast(old+' LEAVE THE GAME!',b.team=='B'); // the bot leaves first, then the player joins
+  dropIn(b);b.jc=(b.jc||0)+1; // jc tells the clients to do the same
+  b.remote=k;b.net=null;b.hum=k;renameBot(b,nm,1);
+  setTimeout(()=>{if(NET.host&&b.remote==k)toast(nm+' JOINED THE GAME!',b.team=='B')},1300);
+  pushRoster();
 }
 function hostLeave(k){
   const b=bots.find(x=>x.remote==k);if(!b)return;
@@ -2532,7 +2599,7 @@ function hostLeave(k){
 }
 function sendSnap(){
   if(!NET.host||inMenu||!sref)return;
-  const p=bots.map(b=>[Math.round(b.g.position.x*10),Math.round(b.g.position.z*10),Math.ceil(Math.max(0,b.hp)),Math.round((b.dead||0)*10),b.dc||0].join(',')).join(';');
+  const p=bots.map(b=>[Math.round(b.g.position.x*10),Math.round(b.g.position.z*10),Math.ceil(Math.max(0,b.hp)),Math.round((b.dead||0)*10),b.dc||0,b.jc||0,b.killer?bots.indexOf(b.killer):-1].join(',')).join(';');
   sref.child('snap').set({t:Math.round(timeLeft*10),a:score.A,b:score.B,g:NET.gone.join(','),p,k:++seq});
 }
 // ---- CLIENT ----
@@ -2547,18 +2614,21 @@ function joinClient(){
       if(!started){const idx=R.findIndex(x=>x&&x.h==uid);if(idx<0)return;
         clearTimeout(to);started=1;
         Object.assign(NET,{on:1,client:1,host:0,myIdx:idx,fix:{rh:I.rh,bh:I.bh},gone:[]});applied=0;lastSnap=performance.now();
-        beginMatch();applyRoster(R,true);startClient()}
+        beginMatch();applyRoster(R,true);startClient();if(player)dropIn(player)}
       else applyRoster(R,false)});
   },()=>msg('CANNOT CONNECT TO FIREBASE'));
 }
 function applyRoster(R,first){
   R.forEach((x,i)=>{const b=bots[i];if(!x||!b)return;
+    const was=b.name,wasH=!!b.hum;
     if(b.name!==x.n)renameBot(b,x.n,!!x.h);
-    if(!first&&!!x.h!==!!b.hum)toast(x.n+(x.h?' JOINED THE GAME!':' LEAVE THE GAME!'),b.team=='B');
+    if(!first&&!!x.h!==wasH){
+      toast(was+' LEAVE THE GAME!',b.team=='B');
+      if(x.h)setTimeout(()=>{if(NET.client)toast(x.n+' JOINED THE GAME!',b.team=='B')},1300)}
     b.hum=x.h||0});
 }
 function startClient(){
-  listen(sref.child('snap'),'value',onSnap);
+  listen(sref.child('snap'),'value',onSnap);startChat();
   listen(sref.child('meta'),'value',s=>{if(started&&NET.client&&!s.val())hostGone()});
   timers.push(setInterval(()=>{if(!NET.client||inMenu||!player)return;
     sref.child('pos/'+uid).set({x:+player.g.position.x.toFixed(1),z:+player.g.position.z.toFixed(1)})},SEND));
@@ -2570,16 +2640,72 @@ function onSnap(s){
   if(v.g){const ids=v.g.split(',');for(let k=applied;k<ids.length;k++){const id=+ids[k],j=obs.findIndex(o=>o.id===id);if(j>=0){S.remove(obs[j].m);obs.splice(j,1)}}applied=ids.length}
   v.p.split(';').forEach((r,i)=>{const b=bots[i];if(!b)return;const a=r.split(',').map(Number);
     b.hp=a[2];if(b!==player)b.net={x:a[0]/10,z:a[1]/10};
+    {const jc=a[5]|0;if(b.jcSeen===undefined)b.jcSeen=jc;else if(jc!==b.jcSeen){b.jcSeen=jc;dropIn(b)}} // a bot was replaced by a player
     if(b.dcSeen===undefined)b.dcSeen=a[4];
-    else if(a[4]!==b.dcSeen){b.dcSeen=a[4];if(!(b.dead>0)){b.dead=Math.max(.1,a[3]/10);b.moved=false;dieFx(b)}}});
+    else if(a[4]!==b.dcSeen){b.dcSeen=a[4];if(!(b.dead>0)){b.dead=Math.max(.1,a[3]/10);b.moved=false;b.killer=a[6]>=0?bots[a[6]]:null;if(b===player&&b.killer)toast(b.killer.name+' has Killed you '+b.name+'!',true);dieFx(b)}}});
 }
 function hostGone(){if(!NET.client)return;NET.leave();openMenu();setTimeout(()=>{$('modes').classList.add('open');showMView('mon');msg('HOST DISCONNECTED');setTimeout(NET.refresh,1500)},50)}
+// ---- CHAT (Firebase: servers/<id>/chat) ----
+const CHAT_MAX=60,CHAT_GAP=1200,CHAT_SHOW=9000;
+let cBtn=null,cLog=null,cBar=null,cInp=null,cLast=0;
+function chatBuild(){
+  if(cBtn)return;
+  const st=document.createElement('style');
+  st.textContent='#wcbtn{position:fixed;right:calc(108px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));height:40px;padding:0 8px;border-radius:8px;background:#17802a;color:#fff;border:2px solid #000;font-family:inherit;font-size:10px;z-index:900;display:none;touch-action:manipulation}'
+  +'#wclog{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));top:calc(64px + env(safe-area-inset-top,0px));width:min(46vw,320px);display:none;flex-direction:column;gap:2px;pointer-events:none;z-index:900;font-size:11px;line-height:1.3;color:#fff;word-break:break-word;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}'
+  +'#wcbar{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));display:none;gap:6px;z-index:9000}'
+  +'#wcbar input{flex:1;min-width:0;height:44px;padding:0 10px;border:3px solid #000;border-radius:8px;outline:none;background:#1b3ff0;color:#fff;font-family:inherit;font-size:16px;user-select:text;-webkit-user-select:text}'
+  +'#wcbar button{height:44px;padding:0 12px;border:3px solid #000;border-radius:8px;color:#fff;font-family:inherit;font-size:12px}'
+  +'#wcsend{background:#17802a}#wcx{background:#d92b22}';
+  document.head.appendChild(st);
+  cBtn=document.createElement('button');cBtn.id='wcbtn';cBtn.textContent='CHAT';
+  cLog=document.createElement('div');cLog.id='wclog';
+  cBar=document.createElement('div');cBar.id='wcbar';
+  cInp=document.createElement('input');cInp.type='text';cInp.maxLength=CHAT_MAX;cInp.placeholder='MESSAGE...';
+  cInp.setAttribute('autocomplete','off');cInp.setAttribute('spellcheck','false');
+  const send=document.createElement('button');send.id='wcsend';send.textContent='SEND';
+  const x=document.createElement('button');x.id='wcx';x.textContent='X';
+  cBar.appendChild(cInp);cBar.appendChild(send);cBar.appendChild(x);
+  document.body.appendChild(cBtn);document.body.appendChild(cLog);document.body.appendChild(cBar);
+  // keep chat touches/keys away from the game controls (joystick, fire, WASD...)
+  for(const el of[cBtn,cBar])for(const ev of['touchstart','touchmove','touchend','pointerdown','pointerup','mousedown','mouseup','click','keydown','keyup'])el.addEventListener(ev,e=>e.stopPropagation());
+  cBtn.onclick=()=>{sfx('click');joyReset();cBar.style.display='flex';cInp.value='';setTimeout(()=>cInp.focus(),30)};
+  x.onclick=()=>{sfx('click');chatClose()};
+  send.onclick=chatSend;
+  cInp.addEventListener('keydown',e=>{if(e.key=='Enter')chatSend();if(e.key=='Escape')chatClose()});
+}
+function chatClose(){if(!cBar)return;cInp.blur();cBar.style.display='none'}
+function chatSend(){
+  const t=String(cInp.value||'').replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim().slice(0,CHAT_MAX);
+  if(!t){chatClose();return}
+  if(!sref||!NET.on)return;
+  if(performance.now()-cLast<CHAT_GAP)return;cLast=performance.now();
+  sref.child('chat').push({u:uid,n:clean(nick),t,tm:player?player.team:'A',ts:TS});
+  cInp.value='';chatClose();
+}
+function chatAdd(m){
+  if(!m||typeof m.t!='string'||!cLog)return;
+  if(m.ts&&now()-(+m.ts)>15000)return; // skip old history when joining
+  const row=document.createElement('div'),nm=document.createElement('b'),tx=document.createElement('span');
+  nm.textContent=String(m.n||'Player').slice(0,14)+': ';nm.style.color=(player&&m.tm==player.team)?'#7fa6ff':'#ff6b60';
+  tx.textContent=m.t.slice(0,CHAT_MAX);
+  row.appendChild(nm);row.appendChild(tx);cLog.appendChild(row);
+  while(cLog.children.length>6)cLog.removeChild(cLog.firstChild);
+  setTimeout(()=>{if(row.parentNode)row.parentNode.removeChild(row)},CHAT_SHOW);
+}
+function chatVis(){if(!cBtn)return;const on=NET.on&&!inMenu;cBtn.style.display=on?'block':'none';cLog.style.display=on?'flex':'none';if(!on)cBar.style.display='none'}
+function startChat(){
+  chatBuild();
+  listen(sref.child('chat').limitToLast(8),'child_added',sn=>chatAdd(sn.val()));
+  timers.push(setInterval(chatVis,400));chatVis();
+}
+function stopChat(){if(!cBtn)return;cBtn.style.display='none';cLog.style.display='none';cBar.style.display='none';cLog.innerHTML=''}
 NET.leave=function(){
   timers.forEach(clearInterval);timers=[];offs.forEach(f=>{try{f()}catch(e){}});offs=[];
   if(sref){try{
     if(NET.host){sref.onDisconnect().cancel();sref.remove()}
     else{for(const k of['req/'+uid,'pos/'+uid]){sref.child(k).onDisconnect().cancel();sref.child(k).remove()}}}catch(e){}}
-  Object.assign(NET,{on:0,host:0,client:0,fix:null});sref=null;started=0;
+  stopChat();Object.assign(NET,{on:0,host:0,client:0,fix:null});sref=null;started=0;
   bots.forEach(b=>{b.remote=0;b.net=null;b.hum=0});
 };
 })();
